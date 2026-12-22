@@ -1,0 +1,54 @@
+name: Publish OEEL documentation
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    # Refresh the separate examples index and changes mirrored from GEE.
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: oeel-documentation
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: .pages
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Generate and verify static documentation
+        run: bash .github/site/build.sh
+      - name: Update the Pages branch
+        working-directory: .pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -A -- .nojekyll index.html site.css site.js reference python contribute about doc.json examples.json sitemap.xml llm.txt llms.txt llms-full.txt
+          if ! git diff --cached --quiet; then
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.name "github-actions[bot]"
+            git commit -m "Rebuild OEEL reference and discovery files"
+            git push origin HEAD:gh-pages
+            # Pushes with GITHUB_TOKEN do not trigger a branch Pages build.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

@@ -27,4 +27,5 @@ loadAll
 # Local reports and coverage output.
 *.log
 coverage/
-README.md
+/.pages/
+/.playwright-cli/
