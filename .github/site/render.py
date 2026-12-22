@@ -98,7 +98,7 @@ def navigation(root, current):
             active = ' aria-current="page"' if path == current else ""
             ref = item["reference"]
             terms = " ".join([path, ref["name"], plain(ref["description"])])
-            parts.append(f'<a{active} data-search="{escape(terms)}" href="{root}{url(path)}">'
+            parts.append(f'<a{active} id=".{path}" data-search="{escape(terms)}" href="{root}{url(path)}">'
                          f'{path.split(".", 1)[1]}</a>')
         parts.append('</details>')
     return ''.join(parts)
@@ -197,13 +197,13 @@ for group, items in groups.items():
         page(href, name + " – Google Earth Engine", desc, body, path)
 
 page("", "Open Earth Engine Library (OEEL)", f"Browse {count} open-source Google Earth Engine functions for satellite imagery, time series, geometry and visualization. Get started with JavaScript or Python.", f"""
-<h1>How to use the library?</h1>
+<h1 id="startPage">How to use the library?</h1>
 <p>Import OEEL in the <a href="https://code.earthengine.google.com/">Google Earth Engine Code Editor</a>, then call any of the {count} functions listed under Documentation.</p>
 {code(js)}
-<h2>Single file load</h2>
+<h2 id="SFLoad">Single file load</h2>
 <p>For faster loading in Earth Engine Apps, use the minified single-file version. Keep the standard import for debugging.</p>
 {code(js.replace('loadAll', 'loadAllSF'))}
-<h2>Which functions did I use?</h2>
+<h2 id="refOeel">Which functions did I use?</h2>
 <p>Add this line at the end of your script to list the functions you used, their licenses and any citation details.</p>
 {code("print('List of functions used', oeel.refs());")}
 <h2>How to use OEEL from Python?</h2>
@@ -226,13 +226,13 @@ page("python/", "Python and Colab", "Install OEEL for Python, authenticate in Co
 page("contribute/", "Contribute to OEEL", "Report bugs, improve examples and document new Google Earth Engine functions.", f"""
 <h1>Contribute to OEEL</h1><p><a href="{repo}/issues">Report an issue</a> with a small reproducible script, or submit a pull request.
 Use the source link on any function page to correct its documentation. Add examples in the <a href="{examples_repo}">examples repository</a>.</p>
-<h2>Add a function</h2><p>Copy the <a href="{repo}/blob/master/DarftNewFunction">module template</a> into the appropriate module directory.
+<h2>Add a function</h2><p>Copy the <a href="{repo}/blob/master/DarftNewFunction">module template</a> into the appropriate module directory, or <a href="https://code.earthengine.google.com/?scriptPath=users%2FOEEL%2Flib%3ADarftNewFunction">open the template in Earth Engine</a>.
 Define each input's name, description, type, optional flag and default value. Separate supported types with <code>|</code>. Include a <code>Return</code> entry only for functions that return a value.</p>
 <p>Set the reference name, description, license and contributors. Add a DOI or experimental flag when applicable.
 Expose the metadata via <code>createDocumentation()</code>. Put runtime behavior in <code>createFunction()</code>, using <code>internal.readInputs</code> for positional and named arguments and <code>internal.addRef</code> for citations.</p>""")
 page("about/", "About OEEL", "The origins of the Open Earth Engine Library and its open-source licenses.", """
 <h1>About OEEL</h1><p class="lead">The Open Earth Engine Library is part of the <a href="https://www.open-geocomputing.org/">Open Geocomputing initiative</a>. It makes algorithms reusable across the Google Earth Engine community.</p>
-<h2>Origins</h2><p>Mathieu Gravey started the library during his PhD at the University of Lausanne. Dr. Raphaël Nussbaumer designed the original website.</p>
+<h2>Origins</h2><p>Mathieu Gravey started the library during his PhD at the <a href="https://www.unil.ch/">University of Lausanne</a>. Dr. Raphaël Nussbaumer designed the original website.</p>
 <h2>Licensing</h2><p>The library architecture is licensed under LGPLv3 or later. Check each function’s reference page for its license and credits.</p>""")
 
 for filename in ["llms.txt", "llm.txt"]:

@@ -22,4 +22,5 @@ fi
 python3 .github/site/render.py "$work" "$out"
 
 node --check .pages/site.js
-python3 .github/site/check.py "$out"
+git show origin/gh-pages:doc.json > "$work/published.json"
+python3 .github/site/check.py "$out" "$work"

@@ -3,15 +3,24 @@ const menu = document.querySelector('#menu');
 const search = document.querySelector('#search');
 const groups = [...document.querySelectorAll('nav details')];
 const links = [...document.querySelectorAll('[data-search]')];
-const root = document.querySelector('.brand').href;
 
+// Old bookmarks point at navigation IDs on the original single-page site.
 function legacyLink() {
-  const hash = location.hash.slice(1);
-  const routes = new Map([['How-to-contribute', 'contribute/'], ['About', 'about/'],
-    ['.colab.AuthAndInitilize', 'python/']]);
-  const match = links.find(a => '.' + a.dataset.search.split(' ')[0] === hash);
-  if (match) location.replace(match.href);
-  else if (routes.has(hash)) location.replace(root + routes.get(hash));
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1)).trim();
+  } catch {
+    return; // A malformed fragment must not disable search or copy controls.
+  }
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target?.matches('nav a[href]')) {
+    const destination = new URL(target.href);
+    destination.search = location.search;
+    location.replace(destination.href);
+  } else if (target && id !== location.hash.slice(1)) {
+    target.scrollIntoView();
+  }
 }
 legacyLink();
 window.addEventListener('hashchange', legacyLink);

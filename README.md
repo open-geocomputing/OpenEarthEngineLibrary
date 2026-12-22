@@ -24,3 +24,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory .pages
 Open [the local site](http://127.0.0.1:8765/). The build reads modules from HEAD, the documentation extractor and logo from origin/gh-pages, and the current templates from disk. For offline builds set `OEEL_EXAMPLES` to a local copy of `OpenEEL_Examples/doc/functionPerExample.json`. On download failure the build reuses the previous examples index if available.
 
 Every function gets standalone HTML at `reference/<module>/<function>/` with nested directories for submodules. Old hash links redirect in the browser. The build also writes `sitemap.xml`, `doc.json`, `llms.txt`, its alias `llm.txt`, and `llms-full.txt` at the project URL. Domain-wide crawler settings belong to the parent site.
+
+### Bookmark compatibility
+
+Keep the original fragment URLs working, including `#.Image.kriging`, `#.colab.AuthAndInitilize`, `#How-to-contribute` and `#About`. Navigation links carry the original fragment IDs. JavaScript follows those links on initial load and hash changes. The build compares these targets with the published gh-pages metadata, checks the homepage anchors and validates function source links before deployment. Preserve old URLs when moving a function.
