@@ -1,0 +1,81 @@
+{
+  "OpenEEL.Algorithms.MODIS.terrainShadow": [
+    "MODISFiltering"
+  ],
+  "OpenEEL.Algorithms.Sentinel1.removeS1BlackBorders": [
+    "cleanS1"
+  ],
+  "OpenEEL.Algorithms.Sentinel2.cloudfree": [
+    "S2Cloudfree"
+  ],
+  "OpenEEL.Array.dtwDistance": [
+    "dtwDistance"
+  ],
+  "OpenEEL.Array.matrixUnit": [
+    "dtwDistance",
+    "matrixUnit"
+  ],
+  "OpenEEL.Element.addTimeProperties": [
+    "customPlotly"
+  ],
+  "OpenEEL.Export.ImageCollection.asImageToAsset": [
+    "exportImageCollection"
+  ],
+  "OpenEEL.Export.ImageCollection.toAsset": [
+    "exportImageCollection"
+  ],
+  "OpenEEL.Image.arrayMatrixUnit": [
+    "matrixUnit"
+  ],
+  "OpenEEL.Image.inverseDistanceInterpolation": [
+    "gap-filling"
+  ],
+  "OpenEEL.Image.kriging": [
+    "gap-filling",
+    "kriging"
+  ],
+  "OpenEEL.Image.semivariogram": [
+    "kriging"
+  ],
+  "OpenEEL.ImageCollection.OtsuThreshold": [
+    "OstuMODIS"
+  ],
+  "OpenEEL.ImageCollection.SavatskyGolayFilter": [
+    "MODISFiltering"
+  ],
+  "OpenEEL.ImageCollection.movingWindow": [
+    "movingWindow"
+  ],
+  "OpenEEL.plotly.barChart": [
+    "barChart"
+  ],
+  "OpenEEL.plotly.directDraw": [
+    "2dHistogram",
+    "barChart",
+    "customPlotly",
+    "donutChart",
+    "overlaidHistogram",
+    "plotlyScatterPlot"
+  ],
+  "OpenEEL.plotly.donutChart": [
+    "donutChart"
+  ],
+  "OpenEEL.plotly.hist2D": [
+    "2dHistogram"
+  ],
+  "OpenEEL.plotly.histogram": [
+    "overlaidHistogram"
+  ],
+  "OpenEEL.plotly.plot": [
+    "2dHistogram",
+    "barChart",
+    "customPlotly",
+    "donutChart",
+    "overlaidHistogram",
+    "plotlyScatterPlot"
+  ],
+  "OpenEEL.plotly.scatter": [
+    "plotlyScatterPlot"
+  ],
+  "timeSinceEpoch": 1686474036239
+}

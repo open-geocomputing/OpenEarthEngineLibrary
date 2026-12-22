@@ -1,149 +1,59 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-LEXG2KSC8Q"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-
-		gtag('config', 'G-LEXG2KSC8Q',{ 'anonymize_ip': true });
-
-		window.addEventListener('popstate', function(event) {
-			gtag('config', 'G-LEXG2KSC8Q', {'page_path': location.pathname + location.search + location.hash});
-			gtag('event', 'page_view');
-		});
-	</script>
-	<meta charset="UTF-8">
-	<title>Documentation Open Earth Engine Library</title>
-	<link rel="apple-touch-icon" sizes="57x57" href="./favicon_oeel/apple-icon-57x57.png">
-	<link rel="apple-touch-icon" sizes="60x60" href="./favicon_oeel/apple-icon-60x60.png">
-	<link rel="apple-touch-icon" sizes="72x72" href="./favicon_oeel/apple-icon-72x72.png">
-	<link rel="apple-touch-icon" sizes="76x76" href="./favicon_oeel/apple-icon-76x76.png">
-	<link rel="apple-touch-icon" sizes="114x114" href="./favicon_oeel/apple-icon-114x114.png">
-	<link rel="apple-touch-icon" sizes="120x120" href="./favicon_oeel/apple-icon-120x120.png">
-	<link rel="apple-touch-icon" sizes="144x144" href="./favicon_oeel/apple-icon-144x144.png">
-	<link rel="apple-touch-icon" sizes="152x152" href="./favicon_oeel/apple-icon-152x152.png">
-	<link rel="apple-touch-icon" sizes="180x180" href="./favicon_oeel/apple-icon-180x180.png">
-	<link rel="icon" type="image/png" sizes="192x192"  href="./favicon_oeel/android-icon-192x192.png">
-	<link rel="icon" type="image/png" sizes="32x32" href="./favicon_oeel/favicon-32x32.png">
-	<link rel="icon" type="image/png" sizes="96x96" href="./favicon_oeel/favicon-96x96.png">
-	<link rel="icon" type="image/png" sizes="16x16" href="./favicon_oeel/favicon-16x16.png">
-	<link rel="manifest" href="./favicon_oeel/manifest.json">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="msapplication-TileColor" content="#ffffff">
-	<meta name="msapplication-TileImage" content="./favicon_oeel/ms-icon-144x144.png">
-	<meta name="theme-color" content="#ffffff">
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js">
-	</script>
-	<script src='https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/prism.js'></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-	<script src='https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.9.1/js/OverlayScrollbars.min.js'></script>
-	<script src="https://cdn.jsdelivr.net/npm/minisearch@3.0.2/dist/umd/index.min.js"></script>
-	<link rel='stylesheet' href='https://unpkg.com/bulma@0.9.0/css/bulma.min.css'>
-	<link rel='stylesheet'
-		href='https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.9.1/css/OverlayScrollbars.min.css'>
-	<link rel='stylesheet' href='https://kingsora.github.io/OverlayScrollbars/etc/os-theme-thin-dark.css'>
-	<script src="https://kit.fontawesome.com/7dc3015a44.js" crossorigin="anonymous"></script>
-	<link rel="stylesheet" href="prism.css">
-	<link rel="stylesheet" href="cheatsheet.css">
-	<link rel="stylesheet" href="doc.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Earth Engine Library (OEEL) | OEEL Docs</title>
+<meta name="description" content="Browse 51 open-source Google Earth Engine functions for satellite imagery, time series, geometry and visualization. Get started with JavaScript or Python.">
+<link rel="canonical" href="https://www.open-geocomputing.org/OpenEarthEngineLibrary/">
+<meta property="og:title" content="Open Earth Engine Library (OEEL)">
+<meta property="og:description" content="Browse 51 open-source Google Earth Engine functions for satellite imagery, time series, geometry and visualization. Get started with JavaScript or Python.">
+<meta property="og:url" content="https://www.open-geocomputing.org/OpenEarthEngineLibrary/">
+<meta property="og:type" content="article">
+<link rel="icon" href="./favicon_oeel/favicon-32x32.png">
+<link rel="stylesheet" href="./site.css">
+<link rel="alternate" type="text/plain" href="./llms.txt" title="OEEL documentation index">
+<script type="application/ld+json">{"name": "Open Earth Engine Library (OEEL)", "description": "Browse 51 open-source Google Earth Engine functions for satellite imagery, time series, geometry and visualization. Get started with JavaScript or Python.", "url": "https://www.open-geocomputing.org/OpenEarthEngineLibrary/", "@context": "https://schema.org", "@type": "TechArticle"}</script>
+<script defer src="./site.js"></script>
 </head>
-
 <body>
-	<section class="hero is-primary">
-		<div class="hero-body">
-			<div class="columns">
-				<div class="column is-12">
-					<div class="container content header">
-						<a href="#" class='main-logo'><img  src="./logo_white.svg"></a>
-						<!--<div class="columns is-vcentered">
-							<div class="column is-2" style="width: fit-content;">
-								<img style="height:108px" src="./earth-engine_104264.svg">
-							</div>
-							<div class="column is-2" style="width: fit-content;">
-								<i class="fas fa-plus" style="font-size: 4em;"></i>
-							</div>
-							<div class="column is-2" style="width: fit-content;">
-								<i class="fas fa-lock-open" style="font-size: 6em;"></i>
-							</div>
-						  </div>-->
-						<div class='pageTitle'>
-							<h1 class="title">Open Earth Engine Library (OEEL)</h1>
-							<h3 class="subtitle">
-								Collection of code goodies for Google Earth Engine(GEE)
-							</h3>
-						</div>
-						<a href="https://github.com/open-geocomputing/OpenEarthEngineLibrary" target="_blank"
-							class="button is-primary is-large">
-							<span class="icon">
-								<i class="fab fa-github" aria-hidden="true"></i>
-							</span>
-							<span>Github</span>
-						</a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<section class="section">
-		<div class="container">
-			<div class="columns">
-				<div class="column is-3">
-					<aside class=" menu" id="menuID">
-						<div class="menu is-medium">
-							<ul class="menu-list menu-mainSection">
-								<li><a href="#" class="is-active"><i class="fas fa-book"></i><span class='mainSectionButton'>Documentation</span></a></li>
-								<div class='documentation-menu' style='display:none;'>
-									<input class="input" id='search' type="text" placeholder="Search a function...">
-								</div>
-								<li><a href="#How-to-contribute" class="is-active"><i class="fas fa-hands-helping"></i><span class='mainSectionButton'>How to contribute</span></a></li>
-								<li><a href="#About" class="is-active"><i class="fas fa-info-circle"></i><span class='mainSectionButton'>About</span></a></li>
-							</ul>
-						</div>
-						
-					</aside>
-				</div>
-				<div class="column is-9">
-					<div class="content is-medium">
-						<!--<h3 class="title is-3">Documentation</h3>-->
-						<div class="box" id='description'>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<footer class="footer">
-<!-- 		<section class="section">
-			<div class="container">
-				<h3 class="title is-3">How to use?</h3>
-				<p>To use this library simple copy past the following line you GEE:</p>
-				<div class="codeBlockWithCB">
-					<pre><code id="oeel-code" class="language-javascript">var oeel=require('users/OEEL/lib:loadAll')</code></pre>
-					<div class="clipboard" onclick="navigator.clipboard.writeText($('#oeel-code').html().replace(/<[^>]*>?/gm, ''))"><i class="fas fa-copy"></i></div>
-				</div>
-			</div>
-		</section>
-		<hr> -->
-		<div class="columns is-mobile is-centered">
-			<div class="field is-grouped is-grouped-multiline">
-				<div class="control">
-					<div class="tags has-addons"><a class="tag is-link"
-							href="https://github.com/BulmaTemplates/bulma-templates">Bulma Templates</a>
-						<span class="tag is-info">MIT license</span>
-					</div>
-				</div>
-				<div class="control">
-					<div class="tags has-addons">Last update: <span id="lastUpdate"></span>
-					</div>
-				</div>
-			</div>
-		</div>
-	</footer>
-</body>
-<script src="doc.js"></script>
-</html>
+<a class="skip" href="#content">Skip to content</a>
+<header class="home"><div>
+<a class="brand" href="./"><img src="./logo_white.svg" alt="OEEL home"></a>
+<div class="title">Open Earth Engine Library (OEEL)
+<span>Collection of code goodies for Google Earth Engine (GEE)</span></div>
+<a class="github" href="https://github.com/open-geocomputing/OpenEarthEngineLibrary"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.5 21.4c.55.1.75-.25.75-.53v-2.1c-3.05.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.12a10.5 10.5 0 0 1 5.5 0c2.1-1.42 3.02-1.12 3.02-1.12.6 1.51.23 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.44.4.34.75 1.01.75 2.04v3.05c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></svg>GitHub</a>
+</div></header>
+<div class="layout">
+<aside>
+<button id="menu" aria-expanded="false" aria-controls="navigation">☰ &nbsp; Browse and search</button>
+<nav id="navigation" aria-label="Documentation">
+<a class="section" aria-current="page" href="./"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 16q0-2 2-2h15M8 8h7M8 12h5"/></svg>Documentation</a>
+<div class="tree">
+<label hidden id="searchBox"><input id="search" type="search" placeholder="Search a function…" aria-label="Search functions"><kbd>/</kbd></label>
+<div role="status"></div>
+<details><summary>Algorithms<small>4</small></summary><a id=".Algorithms.Landsat.cropToOverlapFree" data-search="Algorithms.Landsat.cropToOverlapFree cropToOverlapFree Crops every image in a homogeneous Landsat collection to its matching buffered overlap-free WRS path/row geometry." href="./reference/Algorithms/Landsat/cropToOverlapFree/">Landsat.cropToOverlapFree</a><a id=".Algorithms.MODIS.terrainShadow" data-search="Algorithms.MODIS.terrainShadow terrainShadow Compute the terrain shadow of MODIS images" href="./reference/Algorithms/MODIS/terrainShadow/">MODIS.terrainShadow</a><a id=".Algorithms.Sentinel1.removeS1BlackBorders" data-search="Algorithms.Sentinel1.removeS1BlackBorders removeS1BlackBorders Remove black borders of Sentinel 1 images." href="./reference/Algorithms/Sentinel1/removeS1BlackBorders/">Sentinel1.removeS1BlackBorders</a><a id=".Algorithms.Sentinel2.cloudfree" data-search="Algorithms.Sentinel2.cloudfree cloudfree Apply the cloud maks described in https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_CLOUD_PROBABILITY" href="./reference/Algorithms/Sentinel2/cloudfree/">Sentinel2.cloudfree</a></details><details><summary>Array<small>2</small></summary><a id=".Array.dtwDistance" data-search="Array.dtwDistance dtwDistance calculates the Dynamic Time Warping (DTW) between two series, to calculate the distance between them, which means their similarity" href="./reference/Array/dtwDistance/">dtwDistance</a><a id=".Array.matrixUnit" data-search="Array.matrixUnit matrixUnit This function returns a (n,m)-dimensions matrix of 0 with a unique 1 at the position (i,j)" href="./reference/Array/matrixUnit/">matrixUnit</a></details><details><summary>data<small>1</small></summary><a id=".data.deleteImageCollection" data-search="data.deleteImageCollection deleteImageCollection Delete all ee.Image inside an ImageCollection and the ImageCollection." href="./reference/data/deleteImageCollection/">deleteImageCollection</a></details><details><summary>Date<small>2</small></summary><a id=".Date.sunPosition" data-search="Date.sunPosition sunPosition Computes sun position angles (zenith, azimuth, elevation) for a given time. The azimuth is in clockwise form from north (like Landsat)." href="./reference/Date/sunPosition/">sunPosition</a><a id=".Date.sunRiseSet" data-search="Date.sunRiseSet sunRiseSet Computes sunrise and sunset times (in hours) for a given time. The angle input defaults to ee.Image(90.833) corresponding to the standard solar elevation for sunrise/sunset." href="./reference/Date/sunRiseSet/">sunRiseSet</a></details><details><summary>debug<small>1</small></summary><a id=".debug.Terminal" data-search="debug.Terminal Terminal This feature adds an interactive terminal, which is ideal for debugging code. To use it, simply add eval(oeel.debug.Terminal); to your script. Please note that the dynamic loading of requires is not supported." href="./reference/debug/Terminal/">Terminal</a></details><details><summary>Element<small>1</small></summary><a id=".Element.addTimeProperties" data-search="Element.addTimeProperties addTimeProperties Simply add some time metric (day, month, year ...) derived from system:time_start" href="./reference/Element/addTimeProperties/">addTimeProperties</a></details><details><summary>Export<small>7</small></summary><a id=".Export.Image.toAsset" data-search="Export.Image.toAsset toAsset Allow automatic asset image export" href="./reference/Export/Image/toAsset/">Image.toAsset</a><a id=".Export.Image.toDrive" data-search="Export.Image.toDrive toDrive Allow automatic image export to Google Drive" href="./reference/Export/Image/toDrive/">Image.toDrive</a><a id=".Export.ImageCollection.asImageToAsset" data-search="Export.ImageCollection.asImageToAsset asImageToAsset Creates a batch task to export ImageCollection as an Image raster to an Earth Engine asset. Tasks can be started from the Tasks tab. each image need to have the same bands." href="./reference/Export/ImageCollection/asImageToAsset/">ImageCollection.asImageToAsset</a><a id=".Export.ImageCollection.create" data-search="Export.ImageCollection.create create Create an ImageCollection." href="./reference/Export/ImageCollection/create/">ImageCollection.create</a><a id=".Export.ImageCollection.toAsset" data-search="Export.ImageCollection.toAsset toAsset Creates a set of tasks (one per image) to export an ImageCollection as multiple ee.Image raster to an Earth Engine ImageCollection asset." href="./reference/Export/ImageCollection/toAsset/">ImageCollection.toAsset</a><a id=".Export.ImageCollection.toDrive" data-search="Export.ImageCollection.toDrive toDrive Creates a set of tasks (one per image) to export an ImageCollection to the Drive as multiple files" href="./reference/Export/ImageCollection/toDrive/">ImageCollection.toDrive</a><a id=".Export.loadIfExistElseExport" data-search="Export.loadIfExistElseExport loadIfExistElseExport Same as Export.*.toAsset, but do not export and load if the asset already exists, else export using the same parameters as Export.*.toAsset(...)." href="./reference/Export/loadIfExistElseExport/">loadIfExistElseExport</a></details><details><summary>Feature<small>1</small></summary><a id=".Feature.asLabel" data-search="Feature.asLabel asLabel Generate a function that transforms a feature in an annotation /label Feature" href="./reference/Feature/asLabel/">asLabel</a></details><details><summary>FeatureCollection<small>1</small></summary><a id=".FeatureCollection.fromList" data-search="FeatureCollection.fromList fromList Convert a List into a FeatureCollection" href="./reference/FeatureCollection/fromList/">fromList</a></details><details><summary>Filter<small>1</small></summary><a id=".Filter.asymmetricMaxDifference" data-search="Filter.asymmetricMaxDifference asymmetricMaxDifference Create an asymetric max difference filter" href="./reference/Filter/asymmetricMaxDifference/">asymmetricMaxDifference</a></details><details><summary>Geometry<small>2</small></summary><a id=".Geometry.fromText" data-search="Geometry.fromText fromText This function create a polygon with some specific text." href="./reference/Geometry/fromText/">fromText</a><a id=".Geometry.geometryWorldwide" data-search="Geometry.geometryWorldwide geometryWorldwide Return a geometry of the all world ⚠️️ Warning : the display may not work but the calculation is still correct" href="./reference/Geometry/geometryWorldwide/">geometryWorldwide</a></details><details><summary>Image<small>6</small></summary><a id=".Image.arrayDTW" data-search="Image.arrayDTW arrayDTW Return the DTW (dynamic time warping) between two images for each pixel" href="./reference/Image/arrayDTW/">arrayDTW</a><a id=".Image.arrayMatrixUnit" data-search="Image.arrayMatrixUnit arrayMatrixUnit This function returns an ee.Image with for each pixel a (n,m) matrix of 0 with a single 1 in the position (i,j)" href="./reference/Image/arrayMatrixUnit/">arrayMatrixUnit</a><a id=".Image.inverseDistanceInterpolation" data-search="Image.inverseDistanceInterpolation InverseDistanceInterpolation Compute a gap filling interpolation using inverse distance weighting. It returns a function, or apply on an image if &quot;image&quot; is informed and return the result of the computation." href="./reference/Image/inverseDistanceInterpolation/">inverseDistanceInterpolation</a><a id=".Image.kriging" data-search="Image.kriging kriging Compute a gap filling interpolation using kriging. It returns a function, or apply on an image if &quot;image&quot; is informed and return the result of the computation." href="./reference/Image/kriging/">kriging</a><a id=".Image.propertyAsBand" data-search="Image.propertyAsBand propertyAsBand Create new bands to an image from properties of this image." href="./reference/Image/propertyAsBand/">propertyAsBand</a><a id=".Image.semivariogram" data-search="Image.semivariogram semivariogram Compute the semivariogram" href="./reference/Image/semivariogram/">semivariogram</a></details><details><summary>ImageCollection<small>7</small></summary><a id=".ImageCollection.enhancingCollection" data-search="ImageCollection.enhancingCollection enhancingCollection An algorithm that enhances a collection using another one. Merging image one to one." href="./reference/ImageCollection/enhancingCollection/">enhancingCollection</a><a id=".ImageCollection.fromSingleImage" data-search="ImageCollection.fromSingleImage example Load an image as collection." href="./reference/ImageCollection/fromSingleImage/">fromSingleImage</a><a id=".ImageCollection.medoid" data-search="ImageCollection.medoid medoid This compute the medoid value of a collection" href="./reference/ImageCollection/medoid/">medoid</a><a id=".ImageCollection.movingWindow" data-search="ImageCollection.movingWindow movingWindows MovingWindows" href="./reference/ImageCollection/movingWindow/">movingWindow</a><a id=".ImageCollection.OtsuThreshold" data-search="ImageCollection.OtsuThreshold OtsuThreshold Compute the Otsu&#x27;s threshold along a collection" href="./reference/ImageCollection/OtsuThreshold/">OtsuThreshold</a><a id=".ImageCollection.SavatskyGolayFilter" data-search="ImageCollection.SavatskyGolayFilter SavatskyGolayTimeFilter Pass a Savatsky-Golay filter along the image collection" href="./reference/ImageCollection/SavatskyGolayFilter/">SavatskyGolayFilter</a><a id=".ImageCollection.toArrayPerBandWithMask" data-search="ImageCollection.toArrayPerBandWithMask toArrayPerBandWithMask Concatenates multiple images into a single array image without masking the result if some inputs are masked" href="./reference/ImageCollection/toArrayPerBandWithMask/">toArrayPerBandWithMask</a></details><details><summary>Map<small>4</small></summary><a id=".Map.mapshot" data-search="Map.mapshot mapshot To take a mapshot of a given ui.Map" href="./reference/Map/mapshot/">mapshot</a><a id=".Map.scaleLayer" data-search="Map.scaleLayer scaleLayer Genrate a layer with the scale of the Map" href="./reference/Map/scaleLayer/">scaleLayer</a><a id=".Map.scaleWidget" data-search="Map.scaleWidget scaleWidget Genrate a widget with the scale of the Map" href="./reference/Map/scaleWidget/">scaleWidget</a><a id=".Map.symbol" data-search="Map.symbol symbol Generate symbol to put on a map, like compass and arrows" href="./reference/Map/symbol/">symbol</a></details><details><summary>plotly<small>8</small></summary><a id=".plotly.barChart" data-search="plotly.barChart barChart Return a grouped/stacked bar chart of the properties with their legends and title" href="./reference/plotly/barChart/">barChart</a><a id=".plotly.directDraw" data-search="plotly.directDraw directDraw This function allows to directly communicate with OEEex. I should normally not be directly used." href="./reference/plotly/directDraw/">directDraw</a><a id=".plotly.donutChart" data-search="plotly.donutChart donutChart Return a donut chart of the values, with labels and title" href="./reference/plotly/donutChart/">donutChart</a><a id=".plotly.hist2D" data-search="plotly.hist2D hist2D Generate 2D histogram plot from fixed2DHistogram." href="./reference/plotly/hist2D/">hist2D</a><a id=".plotly.histogram" data-search="plotly.histogram histogram Return the overlaid histogram of the properties, with their legends and title" href="./reference/plotly/histogram/">histogram</a><a id=".plotly.plot" data-search="plotly.plot plot Create a empty plot object to get Plotly plots" href="./reference/plotly/plot/">plot</a><a id=".plotly.sankeyDiagram" data-search="plotly.sankeyDiagram SankeyDiagrams Create a Sankey Diagrams." href="./reference/plotly/sankeyDiagram/">sankeyDiagram</a><a id=".plotly.scatter" data-search="plotly.scatter scatter Generate a scatter plot from a feature collection" href="./reference/plotly/scatter/">scatter</a></details><details><summary>Python<small>2</small></summary><a id=".Python.require" data-search="Python.require require This function is designed to load and utilize Python functions within the JavaScript environment of the Earth Engine (EE) Code Editor." href="./reference/Python/require/">require</a><a id=".Python.run" data-search="Python.run run This function enables the execution of Python code directly from the JavaScript environment within the Earth Engine (EE) Code Editor" href="./reference/Python/run/">run</a></details><details><summary>util<small>1</small></summary><a id=".util.addTimePrototype" data-search="util.addTimePrototype addTimePrototype Provide a client (don&#x27;t use getInfo()) date prototype for yyyymmdd and yyyymmdd_hhmm. To use as: new Date().yyyymmdd_hhmm() OR new Date().yyyymmdd()" href="./reference/util/addTimePrototype/">addTimePrototype</a></details>
+<a id=".colab.AuthAndInitilize"  href="./python/">Python and Colab</a>
+</div>
+<a id="How-to-contribute" class="section" href="./contribute/"><svg viewBox="0 0 24 24"><path d="M9 6H4v15h15v-5M8 16l4-1L22 5l-3-3L9 12z"/></svg>How to contribute</a>
+<a id="About" class="section" href="./about/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v1"/></svg>About</a>
+</nav></aside>
+<main id="content">
+<h1 id="startPage">How to use the library?</h1>
+<p>Import OEEL in the <a href="https://code.earthengine.google.com/">Google Earth Engine Code Editor</a>, then call any of the 51 functions listed under Documentation.</p>
+<div class="snippet"><button hidden class="copy">Copy</button><pre tabindex="0" aria-label="JavaScript"><code><span class="keyword">var</span> oeel = <span class="fn">require</span>(<span class="string">&#x27;users/OEEL/lib:loadAll&#x27;</span>);</code></pre></div>
+<h2 id="SFLoad">Single file load</h2>
+<p>For faster loading in Earth Engine Apps, use the minified single-file version. Keep the standard import for debugging.</p>
+<div class="snippet"><button hidden class="copy">Copy</button><pre tabindex="0" aria-label="JavaScript"><code><span class="keyword">var</span> oeel = <span class="fn">require</span>(<span class="string">&#x27;users/OEEL/lib:loadAllSF&#x27;</span>);</code></pre></div>
+<h2 id="refOeel">Which functions did I use?</h2>
+<p>Add this line at the end of your script to list the functions you used, their licenses and any citation details.</p>
+<div class="snippet"><button hidden class="copy">Copy</button><pre tabindex="0" aria-label="JavaScript"><code><span class="fn">print</span>(<span class="string">&#x27;List of functions used&#x27;</span>, oeel.<span class="fn">refs</span>());</code></pre></div>
+<h2>How to use OEEL from Python?</h2>
+<p>Install the package, then import the library in your Python script or notebook.</p>
+<div class="snippet"><button hidden class="copy">Copy</button><pre tabindex="0" aria-label="Shell"><code>pip install oeel</code></pre></div>
+<div class="snippet"><button hidden class="copy">Copy</button><pre tabindex="0" aria-label="Python"><code><span class="keyword">from</span> oeel <span class="keyword">import</span> oeel</code></pre></div>
+<p><a href="python/">Python and Colab setup, maps and JavaScript examples →</a></p>
+<h2>Licenses</h2><p>The library architecture is licensed under LGPLv3 or later. Each function has its own license listed on its documentation page.</p>
+<footer><a href="./llms.txt">llms.txt</a><a href="./llms-full.txt">Full text</a><a href="./doc.json">JSON</a><a href="./sitemap.xml">Sitemap</a></footer>
+</main></div>
+</body></html>

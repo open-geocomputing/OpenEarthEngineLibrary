@@ -1,0 +1,109 @@
+:root {
+  color-scheme:light dark;
+  --page:#f2f2f2; --panel:#fff; --text:#4a4a4a; --title:#363636;
+  --link:#325ec3; --muted:#646474; --line:#dbdbdb; --tag:#f5f5f5;
+  --primary:#3273dc; --hover:#e6e9fa;
+  font:16px/1.5 BlinkMacSystemFont,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--page); color:var(--text);
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --page:#111; --panel:#1b1b1e; --text:#d4d4d4; --title:#eee;
+    --link:#a7c3ff; --muted:#bcbcca; --line:#45454d; --tag:#29292f; --hover:#303450;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #e89519;outline-offset:3px}
+.skip{position:absolute;top:-80px;background:var(--panel);padding:10px;z-index:5}
+.skip:focus{top:0}
+
+/* Keep the original OEEL banner and quarter-width navigation aligned. */
+header{background:linear-gradient(to top right,#524ad0 10%,#d099fa);color:white}
+header>div,.layout{width:93%;max-width:1344px;margin:auto;display:grid;grid-template-columns:24% minmax(0,1fr);gap:24px}
+header>div{grid-template-columns:24% 1fr auto;align-items:end;padding:44px 0}
+.brand{text-align:center}
+.brand img{height:150px;max-width:100%;display:block;margin:auto}
+.title{font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.2}
+.title span{display:block;font-size:clamp(16px,1.6vw,20px);font-weight:400;margin-top:8px}
+.github,.section{display:flex;align-items:center;gap:12px;color:white;border-radius:4px}
+.github{background:#008f80;padding:11px 22px;font-size:23px}
+.github:hover,.section:hover{filter:brightness(.92);text-decoration:none}
+.github svg{width:1.15em}
+.compact>div{padding:18px 0;align-items:center}
+.compact img{height:82px}
+.compact .title{font-size:25px}
+.compact .title span{font-size:16px}
+.layout{margin:44px auto;align-items:start}
+aside{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin;padding:0 10px 6px 0}
+#menu{display:none}
+.section{background:var(--primary);padding:10px 16px;font-size:19px;margin-bottom:10px}
+.section svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.tree{padding:2px 10px 14px}
+#searchBox{position:relative;margin-bottom:10px}
+#searchBox:not([hidden]){display:block}
+input{width:100%;padding:8px 32px 8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text)}
+kbd{position:absolute;right:10px;top:8px;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--muted);pointer-events:none}
+input:not(:placeholder-shown)+kbd{display:none}
+summary,.tree a{padding:5px 8px;border-radius:4px;color:var(--text);overflow-wrap:anywhere}
+summary{display:flex;align-items:center;gap:9px;list-style:none;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"";border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+details[open]>summary:before{transform:rotate(90deg)}
+small{color:var(--muted);font-weight:400;font-size:13px;margin-left:auto}
+.tree a{display:block;margin:4px 0 4px 20px;font-size:15px;background:var(--panel)}
+summary:hover,.tree a:hover{background:var(--hover);text-decoration:none}
+.tree [aria-current]{background:#3e56c4;color:white}
+
+main{padding:22px 24px;min-width:0;background:var(--panel);border-radius:6px;box-shadow:0 2px 6px #0003;overflow-wrap:anywhere;font-size:18px}
+h1,h2{color:var(--title);line-height:1.2;font-weight:600}
+h1{font-size:32px;margin:0 0 18px}
+h2{font-size:24px;margin:30px 0 14px}
+p{margin:14px 0}
+code,pre{font:16px/1.75 Menlo,Consolas,monospace}
+code{color:light-dark(#bf2850,#ff93af);background:var(--tag);padding:2px 5px;border-radius:3px}
+.snippet{display:flow-root;margin:18px 0 24px;background:linear-gradient(-30deg,#273149,#1c273f);color:#d7ecff;border-radius:4px}
+.copy{float:right;margin:13px 14px 8px 8px;border:1px solid #7485a5;border-radius:4px;padding:3px 9px;background:transparent;color:#fff;font-size:13px}
+.copy:hover{background:#394968}
+pre{margin:0;padding:14px 18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{padding:0;background:none;color:inherit}
+.string{color:#ffd694}.keyword{color:#b7adff}.fn{color:#25d0e5}
+.tools{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin-bottom:12px}
+.tools span,dt span{font-size:14px;padding:3px 9px;border-radius:4px;background:var(--tag)}
+.lead,mark,.DOI{display:block;padding:15px 20px;border-radius:4px;border-left:4px solid #00d1b2;color:light-dark(#006f60,#9efff0);background:light-dark(#ebfffc,#00473d)}
+mark{border-color:#ffdd57;color:light-dark(#775e00,#ffec9e);background:light-dark(#fffbeb,#473900)}
+.DOI{border-color:#3273dc;color:var(--link);background:light-dark(#eef3fc,#0b1c3d)}
+dt{padding-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line)}
+dd{margin:6px 0 16px}
+footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px;padding-top:18px;font-size:14px;border-top:1px solid var(--line)}
+
+@media(max-width:1050px){
+  header>div,.layout{width:95%;gap:16px;grid-template-columns:230px minmax(0,1fr)}
+  header>div{grid-template-columns:230px 1fr auto;align-items:center}
+  .github{font-size:18px;padding:10px 14px}
+  .section{font-size:17px}
+  summary{font-size:16px}
+  aside{padding-right:0}
+  main{font-size:17px}
+}
+@media(max-width:800px){
+  header>div,.compact>div{grid-template-columns:1fr auto;width:92%;padding:20px 0;gap:12px}
+  .brand img,.compact img{height:72px;margin:0}
+  .title,.compact .title{grid-column:1/-1;grid-row:2;font-size:22px}
+  .title span,.compact .title span{font-size:15px}
+  .layout{display:block;margin:16px auto;width:94%}
+  aside{position:static;max-height:none;padding:0 0 14px}
+  .js #menu{display:block;border:0;border-radius:4px;background:var(--primary);color:white;padding:10px 14px;width:100%;text-align:left}
+  .js #menu[aria-expanded=false]+nav{display:none}
+  nav{padding:10px 0;max-height:60dvh;overflow:auto}
+  main{padding:18px 16px;font-size:16px}
+  h1{font-size:25px}h2{font-size:21px}
+  pre,code{font-size:14px}
+  pre{clear:both;padding:6px 12px 14px}
+  .copy{margin:8px 10px 0}
+}

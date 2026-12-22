@@ -1,0 +1,96 @@
+# Open Earth Engine Library (OEEL)
+
+> Google Earth Engine helpers for JavaScript and Python.
+
+## Guides
+
+- [Getting started](https://www.open-geocomputing.org/OpenEarthEngineLibrary/)
+- [Python](https://www.open-geocomputing.org/OpenEarthEngineLibrary/python/)
+- [Contributing](https://www.open-geocomputing.org/OpenEarthEngineLibrary/contribute/)
+- [Full reference](https://www.open-geocomputing.org/OpenEarthEngineLibrary/llms-full.txt)
+- [JSON metadata](https://www.open-geocomputing.org/OpenEarthEngineLibrary/doc.json)
+## Algorithms
+
+- [oeel.Algorithms.Landsat.cropToOverlapFree](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/Landsat/cropToOverlapFree/): Crops every image in a homogeneous Landsat collection to its matching buffered overlap-free WRS path/row geometry.
+- [oeel.Algorithms.MODIS.terrainShadow](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/MODIS/terrainShadow/): Compute the terrain shadow of MODIS images
+- [oeel.Algorithms.Sentinel1.removeS1BlackBorders](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/Sentinel1/removeS1BlackBorders/): Remove black borders of Sentinel 1 images.
+- [oeel.Algorithms.Sentinel2.cloudfree](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/Sentinel2/cloudfree/): Apply the cloud maks described in https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_CLOUD_PROBABILITY
+## Array
+
+- [oeel.Array.dtwDistance](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Array/dtwDistance/): calculates the Dynamic Time Warping (DTW) between two series, to calculate the distance between them, which means their similarity
+- [oeel.Array.matrixUnit](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Array/matrixUnit/): This function returns a (n,m)-dimensions matrix of 0 with a unique 1 at the position (i,j)
+## data
+
+- [oeel.data.deleteImageCollection](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/data/deleteImageCollection/): Delete all ee.Image inside an ImageCollection and the ImageCollection.
+## Date
+
+- [oeel.Date.sunPosition](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Date/sunPosition/): Computes sun position angles (zenith, azimuth, elevation) for a given time. The azimuth is in clockwise form from north (like Landsat).
+- [oeel.Date.sunRiseSet](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Date/sunRiseSet/): Computes sunrise and sunset times (in hours) for a given time. The angle input defaults to ee.Image(90.833) corresponding to the standard solar elevation for sunrise/sunset.
+## debug
+
+- [oeel.debug.Terminal](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/debug/Terminal/): This feature adds an interactive terminal, which is ideal for debugging code. To use it, simply add eval(oeel.debug.Terminal); to your script. Please note that the dynamic loading of requires is not supported.
+## Element
+
+- [oeel.Element.addTimeProperties](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Element/addTimeProperties/): Simply add some time metric (day, month, year ...) derived from system:time_start
+## Export
+
+- [oeel.Export.Image.toAsset](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/Image/toAsset/): Allow automatic asset image export
+- [oeel.Export.Image.toDrive](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/Image/toDrive/): Allow automatic image export to Google Drive
+- [oeel.Export.ImageCollection.asImageToAsset](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/asImageToAsset/): Creates a batch task to export ImageCollection as an Image raster to an Earth Engine asset. Tasks can be started from the Tasks tab. each image need to have the same bands.
+- [oeel.Export.ImageCollection.create](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/create/): Create an ImageCollection.
+- [oeel.Export.ImageCollection.toAsset](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/toAsset/): Creates a set of tasks (one per image) to export an ImageCollection as multiple ee.Image raster to an Earth Engine ImageCollection asset.
+- [oeel.Export.ImageCollection.toDrive](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/toDrive/): Creates a set of tasks (one per image) to export an ImageCollection to the Drive as multiple files
+- [oeel.Export.loadIfExistElseExport](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/loadIfExistElseExport/): Same as Export.*.toAsset, but do not export and load if the asset already exists, else export using the same parameters as Export.*.toAsset(...).
+## Feature
+
+- [oeel.Feature.asLabel](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Feature/asLabel/): Generate a function that transforms a feature in an annotation /label Feature
+## FeatureCollection
+
+- [oeel.FeatureCollection.fromList](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/FeatureCollection/fromList/): Convert a List into a FeatureCollection
+## Filter
+
+- [oeel.Filter.asymmetricMaxDifference](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Filter/asymmetricMaxDifference/): Create an asymetric max difference filter
+## Geometry
+
+- [oeel.Geometry.fromText](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Geometry/fromText/): This function create a polygon with some specific text.
+- [oeel.Geometry.geometryWorldwide](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Geometry/geometryWorldwide/): Return a geometry of the all world ⚠️️ Warning : the display may not work but the calculation is still correct
+## Image
+
+- [oeel.Image.arrayDTW](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/arrayDTW/): Return the DTW (dynamic time warping) between two images for each pixel
+- [oeel.Image.arrayMatrixUnit](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/arrayMatrixUnit/): This function returns an ee.Image with for each pixel a (n,m) matrix of 0 with a single 1 in the position (i,j)
+- [oeel.Image.inverseDistanceInterpolation](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/inverseDistanceInterpolation/): Compute a gap filling interpolation using inverse distance weighting. It returns a function, or apply on an image if "image" is informed and return the result of the computation.
+- [oeel.Image.kriging](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/kriging/): Compute a gap filling interpolation using kriging. It returns a function, or apply on an image if "image" is informed and return the result of the computation.
+- [oeel.Image.propertyAsBand](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/propertyAsBand/): Create new bands to an image from properties of this image.
+- [oeel.Image.semivariogram](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/semivariogram/): Compute the semivariogram
+## ImageCollection
+
+- [oeel.ImageCollection.enhancingCollection](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/enhancingCollection/): An algorithm that enhances a collection using another one. Merging image one to one.
+- [oeel.ImageCollection.fromSingleImage](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/fromSingleImage/): Load an image as collection.
+- [oeel.ImageCollection.medoid](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/medoid/): This compute the medoid value of a collection
+- [oeel.ImageCollection.movingWindow](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/movingWindow/): MovingWindows
+- [oeel.ImageCollection.OtsuThreshold](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/OtsuThreshold/): Compute the Otsu's threshold along a collection
+- [oeel.ImageCollection.SavatskyGolayFilter](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/SavatskyGolayFilter/): Pass a Savatsky-Golay filter along the image collection
+- [oeel.ImageCollection.toArrayPerBandWithMask](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/toArrayPerBandWithMask/): Concatenates multiple images into a single array image without masking the result if some inputs are masked
+## Map
+
+- [oeel.Map.mapshot](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/mapshot/): To take a mapshot of a given ui.Map
+- [oeel.Map.scaleLayer](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/scaleLayer/): Genrate a layer with the scale of the Map
+- [oeel.Map.scaleWidget](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/scaleWidget/): Genrate a widget with the scale of the Map
+- [oeel.Map.symbol](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/symbol/): Generate symbol to put on a map, like compass and arrows
+## plotly
+
+- [oeel.plotly.barChart](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/barChart/): Return a grouped/stacked bar chart of the properties with their legends and title
+- [oeel.plotly.directDraw](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/directDraw/): This function allows to directly communicate with OEEex. I should normally not be directly used.
+- [oeel.plotly.donutChart](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/donutChart/): Return a donut chart of the values, with labels and title
+- [oeel.plotly.hist2D](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/hist2D/): Generate 2D histogram plot from fixed2DHistogram.
+- [oeel.plotly.histogram](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/histogram/): Return the overlaid histogram of the properties, with their legends and title
+- [oeel.plotly.plot](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/plot/): Create a empty plot object to get Plotly plots
+- [oeel.plotly.sankeyDiagram](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/sankeyDiagram/): Create a Sankey Diagrams.
+- [oeel.plotly.scatter](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/scatter/): Generate a scatter plot from a feature collection
+## Python
+
+- [oeel.Python.require](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Python/require/): This function is designed to load and utilize Python functions within the JavaScript environment of the Earth Engine (EE) Code Editor.
+- [oeel.Python.run](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Python/run/): This function enables the execution of Python code directly from the JavaScript environment within the Earth Engine (EE) Code Editor
+## util
+
+- [oeel.util.addTimePrototype](https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/util/addTimePrototype/): Provide a client (don't use getInfo()) date prototype for yyyymmdd and yyyymmdd_hhmm. To use as: new Date().yyyymmdd_hhmm() OR new Date().yyyymmdd()

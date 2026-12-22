@@ -1,0 +1,935 @@
+# Open Earth Engine Library (OEEL)
+
+> Google Earth Engine helpers for JavaScript and Python.
+
+## Installation
+
+JavaScript: `var oeel = require('users/OEEL/lib:loadAll');`
+
+Python: `pip install oeel`, then `from oeel import oeel`.
+Use oeel.refs() to inspect licenses and citations for functions used.
+
+## oeel.Algorithms.Landsat.cropToOverlapFree
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/Landsat/cropToOverlapFree/
+
+Crops every image in a homogeneous Landsat collection to its matching buffered overlap-free WRS path/row geometry.
+
+`oeel.Algorithms.Landsat.cropToOverlapFree(landsatCollection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Algorithms/Landsat/cropToOverlapFree
+- landsatCollection (ee.ImageCollection) Required — Homogeneous Landsat image collection to crop with the matching cleaned WRS path/row geometry. The collection is assumed to use one WRS system.
+- Return (ee.ImageCollection)  — Input collection with each image clipped to its matching cleaned WRS path/row geometry.
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Algorithms.MODIS.terrainShadow
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/MODIS/terrainShadow/
+
+Compute the terrain shadow of MODIS images
+
+`oeel.Algorithms.MODIS.terrainShadow(dem, kernelHalfSize, image, imageCollection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Algorithms/MODIS/terrainShadow
+- dem (ee.Image) Required — the DEM to use
+- kernelHalfSize (number) Default 10 — The radius of the kernel
+- image (ee.Image) Optional — A MODIS image
+- imageCollection (ee.ImageCollection) Optional — The MODIS collection on which to run the computation
+- Return (function)  — Return
+- [MODISFiltering](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:MODISFiltering)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Algorithms.Sentinel1.removeS1BlackBorders
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/Sentinel1/removeS1BlackBorders/
+
+Remove black borders of Sentinel 1 images.
+
+`oeel.Algorithms.Sentinel1.removeS1BlackBorders(threshold, image)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Algorithms/Sentinel1/removeS1BlackBorders
+Experimental function
+- threshold (number|string|ee.Number) Default -25 — The threshold to remove the black border. ( A number or a parameter name)
+- image (ee.Image) Optional — The image on which to run the computation
+- Return (function|ee.Image)  — Return
+- [cleanS1](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:cleanS1)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Algorithms.Sentinel2.cloudfree
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Algorithms/Sentinel2/cloudfree/
+
+Apply the cloud maks described in https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_CLOUD_PROBABILITY
+
+`oeel.Algorithms.Sentinel2.cloudfree(maxCloud, S2Collection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Algorithms/Sentinel2/cloudfree
+- maxCloud (number) Default 20 — The threshold to remove clouds (in percent of the probability).
+- S2Collection (ee.ImageCollection) Optional — The Sentinel 2 collection (default: ee.ImageCollection("COPERNICUS/S2_SR"))
+- Return (ee.ImageCollection)  — Return
+- [S2Cloudfree](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:S2Cloudfree)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Array.dtwDistance
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Array/dtwDistance/
+
+calculates the Dynamic Time Warping (DTW) between two series, to calculate the distance between them, which means their similarity
+
+`oeel.Array.dtwDistance(X, Y)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Array/dtwDistance
+- X (ee.Array|ee.List) Required — array to compare
+- Y (ee.Array|ee.List) Required — other array to compare
+- Return (number)  — Return
+- [dtwDistance](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:dtwDistance)
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey, Agathe Archidoit
+
+## oeel.Array.matrixUnit
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Array/matrixUnit/
+
+This function returns a (n,m)-dimensions matrix of 0 with a unique 1 at the position (i,j)
+
+`oeel.Array.matrixUnit(n, m, i, j)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Array/matrixUnit
+- n (number|ee.Number) Required — Number of rows
+- m (number|ee.Number) Required — Number of columns
+- i (number|ee.Number) Required — The row index (0 indexed)
+- j (number|ee.Number) Required — The columns index (0 indexed)
+- Return (ee.Array)  — Return
+- [dtwDistance](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:dtwDistance)
+- [matrixUnit](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:matrixUnit)
+license: MIT
+contributors: Agathe Archidoit, Mathieu Gravey
+
+## oeel.data.deleteImageCollection
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/data/deleteImageCollection/
+
+Delete all ee.Image inside an ImageCollection and the ImageCollection.
+
+`oeel.data.deleteImageCollection(imageCollectionAssetID, keepEmptyCollection, pageSize)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/data/deleteImageCollection
+- imageCollectionAssetID (string) Required — The imageCollection to delete
+- keepEmptyCollection (boolean) Default false — Keep the empty collection
+- pageSize (integer) Default 10 — Maximum number of elements
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Date.sunPosition
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Date/sunPosition/
+
+Computes sun position angles (zenith, azimuth, elevation) for a given time. The azimuth is in clockwise form from north (like Landsat).
+
+`oeel.Date.sunPosition(time)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Date/sunPosition
+- time (ee.Date|number) Required — Time for sun position computation (ee.Date)
+- Return (ee.Image)  — Return
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.Date.sunRiseSet
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Date/sunRiseSet/
+
+Computes sunrise and sunset times (in hours) for a given time. The angle input defaults to ee.Image(90.833) corresponding to the standard solar elevation for sunrise/sunset.
+
+`oeel.Date.sunRiseSet(time, angle)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Date/sunRiseSet
+- time (ee.Date|number) Required — Time for sun position computation (ee.Date)
+- angle (ee.Image|ee.Number|number) Default 90.833 — Solar elevation angle image in degrees (default is ee.Image(90.833))
+- Return (ee.Image)  — Return
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.debug.Terminal
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/debug/Terminal/
+
+This feature adds an interactive terminal, which is ideal for debugging code. To use it, simply add eval(oeel.debug.Terminal); to your script. Please note that the dynamic loading of requires is not supported.
+
+`oeel.debug.Terminal()`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/debug/Terminal
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.Element.addTimeProperties
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Element/addTimeProperties/
+
+Simply add some time metric (day, month, year ...) derived from system:time_start
+
+`oeel.Element.addTimeProperties(sinceEpoch, timeVariable, timeZone, image, feature, collection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Element/addTimeProperties
+- sinceEpoch (boolean) Default false — define each property locally or the absolute cumulated since epoch (01.01.1970)
+- timeVariable (string|object) Default "start" — The name of the variable to use. ‘start’, ‘end’, or ‘both’ are using the system time any other name can be used too.
+- timeZone (string) Default "UTC" — The time zone.
+- image (ee.Image) Optional — The image on which to add the time properties.
+- feature (ee.Feature) Optional — The feature on which to add the time properties.
+- collection (ee.Collection) Optional — The collection on which to add the time properties
+- Return (function|ee.Image|ee.Feature|ee.Collection)  — Return
+- [customPlotly](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:customPlotly)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Export.Image.toAsset
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/Image/toAsset/
+
+Allow automatic asset image export
+
+`oeel.Export.Image.toAsset(image, description, assetId, pyramidingPolicy, dimensions, region, scale, crs, crsTransform, maxPixels, shardSize, autoExport)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Export/Image/toAsset
+- image (ee.Image) Required — The image to export.
+- description (string) Default " " — A human-readable prefix name for the tasks.
+- assetId (string) Optional — The destination asset ID.
+- pyramidingPolicy (object) Optional — The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to "mean". A special key, ".default" may be used to change the default for all bands.
+- dimensions (number|string) Optional — The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or "WIDTHxHEIGHT" where WIDTH and HEIGHT are each positive integers.
+- region (ee.Geometry) Optional — A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.
+- scale (number) Optional — Resolution in meters per pixel. Defaults to 1000.
+- crs (string|ee.String|ee.Projection) Optional — CRS to use for the exported image.
+- crsTransform (ee.List|string|ee.String) Optional — Affine transform to use for the exported image. Requires "crs" to be defined.
+- maxPixels (number) Optional — Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.
+- shardSize (number) Optional — Size in pixels of the tiles in which this image will be computed. Defaults to 256.
+- autoExport (boolean) Optional — Use autoExport
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Export.Image.toDrive
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/Image/toDrive/
+
+Allow automatic image export to Google Drive
+
+`oeel.Export.Image.toDrive(image, description, folder, fileNamePrefix, dimensions, region, scale, crs, crsTransform, maxPixels, shardSize, fileDimensions, skipEmptyTiles, fileFormat, formatOptions, autoExport)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Export/Image/toDrive
+- image (ee.Image) Required — The image to export.
+- description (string) Default " " — A human-readable prefix name for the tasks.
+- folder (string) Optional — The Google Drive Folder that the export will reside in. Note: (a) if the folder name exists at any level, the output is written to it, (b) if duplicate folder names exist, output is written to the most recently modified folder, (c) if the folder name does not exist, a new folder will be created at the root, and (d) folder names with separators (e.g. 'path/to/file') are interpreted as literal strings, not system paths. Defaults to Drive root.
+- fileNamePrefix (string) Optional — The filename prefix. May contain letters, numbers, -, _ (no spaces). Defaults to the description.
+- dimensions (number|string) Optional — The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or "WIDTHxHEIGHT" where WIDTH and HEIGHT are each positive integers.
+- region (ee.Geometry) Optional — A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.
+- scale (number) Optional — Resolution in meters per pixel. Defaults to 1000.
+- crs (string|ee.String|ee.Projection) Optional — CRS to use for the exported image.
+- crsTransform (ee.List|string|ee.String) Optional — Affine transform to use for the exported image. Requires "crs" to be defined.
+- maxPixels (number) Optional — Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.
+- shardSize (number) Optional — Size in pixels of the tiles in which this image will be computed. Defaults to 256.
+- fileDimensions (number) Optional — The dimensions in pixels of each image file, if the image is too large to fit in a single file. May specify a single number to indicate a square shape, or an array of two dimensions to indicate (width,height). Note that the image will still be clipped to the overall image dimensions. Must be a multiple of shardSize.
+- skipEmptyTiles (boolean) Optional — If true, skip writing empty (i.e. fully-masked) image tiles. Defaults to false.
+- fileFormat (string) Optional — The string file format to which the image is exported. Currently only 'GeoTIFF' and 'TFRecord' are supported, defaults to 'GeoTIFF'.
+- formatOptions (object) Optional — A dictionary of string keys to format specific options.
+- autoExport (boolean) Optional — Use autoExport
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Export.ImageCollection.asImageToAsset
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/asImageToAsset/
+
+Creates a batch task to export ImageCollection as an Image raster to an Earth Engine asset. Tasks can be started from the Tasks tab. each image need to have the same bands.
+
+`oeel.Export.ImageCollection.asImageToAsset(imageCollection, assetId, description, pyramidingPolicy, dimensions, region, scale, crs, crsTransform, maxPixels)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Export/ImageCollection/asImageToAsset
+- imageCollection (ee.ImageCollection) Required — The imageCollection to export as single ee.Image.
+- assetId (string|ee.String) Required — The destination asset ID.
+- description (string|ee.String) Default "myExportImageTask" — A human-readable name of the task. Defaults to "myExportImageTask"
+- pyramidingPolicy (Object) Optional — The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to "mean". A special key, ".default" may be used to change the default for all bands.
+- dimensions (number|string) Optional — The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or "WIDTHxHEIGHT" where WIDTH and HEIGHT are each positive integers.
+- region (ee.Geometry) Optional — A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.
+- scale (number) Optional — Resolution in meters per pixel. Defaults to 1000.
+- crs (string|ee.String) Optional — CRS to use for the exported image.
+- crsTransform (ee.List|string|ee.String) Optional — Affine transform to use for the exported image. Requires "crs" to be defined.
+- maxPixels (number) Optional — Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.
+- [exportImageCollection](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:exportImageCollection)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Export.ImageCollection.create
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/create/
+
+Create an ImageCollection.
+
+`oeel.Export.ImageCollection.create(path, noError)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Export/ImageCollection/create
+- path (string) Required — Path to teh collection to create
+- noError (boolean) Default true — Try to create the collection but if the colelction exist it dosen't fail.
+license: MIT
+
+## oeel.Export.ImageCollection.toAsset
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/toAsset/
+
+Creates a set of tasks (one per image) to export an ImageCollection as multiple ee.Image raster to an Earth Engine ImageCollection asset.
+
+`oeel.Export.ImageCollection.toAsset(imageCollection, nameProperty, description, assetId, pyramidingPolicy, dimensions, region, scale, crs, crsTransform, maxPixels, autoExport, usePrefix)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Export/ImageCollection/toAsset
+- imageCollection (ee.ImageCollection) Required — The imageCollection to export.
+- nameProperty (string|ee.String) Default "system:index" — The property to use as the image name at export
+- description (string) Default " " — A human-readable prefix name for the tasks.
+- assetId (string) Required — The destination asset ID of teh collection.
+- pyramidingPolicy (Object) Optional — The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to "mean". A special key, ".default" may be used to change the default for all bands.
+- dimensions (number|string) Optional — The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or "WIDTHxHEIGHT" where WIDTH and HEIGHT are each positive integers.
+- region (ee.Geometry) Optional — A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.
+- scale (number) Optional — Resolution in meters per pixel. Defaults to 1000.
+- crs (string|ee.String|ee.Projection) Optional — CRS to use for the exported image.
+- crsTransform (ee.List|string|ee.String) Optional — Affine transform to use for the exported image. Requires "crs" to be defined.
+- maxPixels (number) Optional — Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.
+- autoExport (boolean) Optional — Use autoExport
+- usePrefix (string) Optional — To NOT use an nameProperty but the following prefixwith the export index
+- [exportImageCollection](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:exportImageCollection)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Export.ImageCollection.toDrive
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/ImageCollection/toDrive/
+
+Creates a set of tasks (one per image) to export an ImageCollection to the Drive as multiple files
+
+`oeel.Export.ImageCollection.toDrive(imageCollection, nameProperty, description, folder, dimensions, region, scale, crs, crsTransform, maxPixels, shardSize, fileDimensions, skipEmptyTiles, fileFormat, formatOptions, autoExport, usePrefix)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Export/ImageCollection/toDrive
+- imageCollection (ee.ImageCollection) Required — The imageCollection to export.
+- nameProperty (string|ee.String) Default "system:index" — The property to use as the image name at export
+- description (string) Default " " — A human-readable prefix name for the tasks.
+- folder (string) Optional — The Google Drive Folder that the export will reside in. Note: (a) if the folder name exists at any level, the output is written to it, (b) if duplicate folder names exist, output is written to the most recently modified folder, (c) if the folder name does not exist, a new folder will be created at the root, and (d) folder names with separators (e.g. 'path/to/file') are interpreted as literal strings, not system paths. Defaults to Drive root.
+- dimensions (number|string) Optional — The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or "WIDTHxHEIGHT" where WIDTH and HEIGHT are each positive integers.
+- region (ee.Geometry) Optional — A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.
+- scale (number) Optional — Resolution in meters per pixel. Defaults to 1000.
+- crs (string|ee.String|ee.Projection) Optional — CRS to use for the exported image.
+- crsTransform (ee.List|string|ee.String) Optional — Affine transform to use for the exported image. Requires "crs" to be defined.
+- maxPixels (number) Optional — Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.
+- shardSize (number) Optional — Size in pixels of the tiles in which this image will be computed. Defaults to 256.
+- fileDimensions (number) Optional — The dimensions in pixels of each image file, if the image is too large to fit in a single file. May specify a single number to indicate a square shape, or an array of two dimensions to indicate (width,height). Note that the image will still be clipped to the overall image dimensions. Must be a multiple of shardSize.
+- skipEmptyTiles (boolean) Optional — If true, skip writing empty (i.e. fully-masked) image tiles. Defaults to false.
+- fileFormat (string) Optional — The string file format to which the image is exported. Currently only 'GeoTIFF' and 'TFRecord' are supported, defaults to 'GeoTIFF'.
+- formatOptions (object) Optional — A dictionary of string keys to format specific options.
+- autoExport (boolean) Optional — Use autoExport
+- usePrefix (string) Optional — To NOT use an nameProperty but the following prefixwith the export index
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Export.loadIfExistElseExport
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Export/loadIfExistElseExport/
+
+Same as Export.*.toAsset, but do not export and load if the asset already exists, else export using the same parameters as Export.*.toAsset(...).
+
+`oeel.Export.loadIfExistElseExport(param)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Export/loadIfExistElseExport
+- param (object) Required — Parameters of Export.*.toAsset()
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Feature.asLabel
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Feature/asLabel/
+
+Generate a function that transforms a feature in an annotation /label Feature
+
+`oeel.Feature.asLabel(textProperty, font, fontSize, position, rotation, shiftB, fontProperty, fontSizeProperty, positionProperty, rotationProperty, shiftBProperty)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Feature/asLabel
+- textProperty (string|ee.String) Required — The text of the geometry
+- font (string|ee.String|ee.FeatureCollection) Default "projects/openearthengine/assets/Fonts/Helvetica" — The font to use
+- fontSize (integer|ee.Number) Default 1 — The font size
+- position (string|ee.String) Default "centter-center" — Set how to aligne the text.  ('top-right', 'top-center', 'top-left', 'bottom-right', ...)
+- rotation (integer|ee.Number) Default 0 — Text angle
+- shiftB (ee.List|object) Default [0, 0] — Text shift before rotation
+- fontProperty (string|ee.String) Optional — Property containing the font to use
+- fontSizeProperty (string|ee.String) Optional — Property containing  the font size
+- positionProperty (string|ee.String) Optional — Property containing the text alignement. ('top-right', 'top-center', 'top-left', 'bottom-right', ...)
+- rotationProperty (string|ee.String) Optional — Property containing the text angle
+- shiftBProperty (string|ee.String) Optional — Property containing the shift before rotation
+- Return (function)  — Return
+license: MIT
+
+## oeel.FeatureCollection.fromList
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/FeatureCollection/fromList/
+
+Convert a List into a FeatureCollection
+
+`oeel.FeatureCollection.fromList(list, propertyName)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/FeatureCollection/fromList
+- list (ee.List) Required — The list
+- propertyName (ee.String|string) Required — The property name. If empty string then it assumes a list of the dictionary.
+- Return (ee.FeatureCollection)  — Return
+license: MIT
+
+## oeel.Filter.asymmetricMaxDifference
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Filter/asymmetricMaxDifference/
+
+Create an asymetric max difference filter
+
+`oeel.Filter.asymmetricMaxDifference(difference, leftField, rightValue, rightField, leftValue, asymmetry)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Filter/asymmetricMaxDifference
+- difference (number|ee.Number) Required — The maximum difference for which the filter will return true.
+- leftField (ee.String|string|null) Required — A selector for the left operand. Should not be specified if leftValue is specified.
+- rightValue (ee.String|string|null) Required — The value of the right operand. Should not be specified if rightField is specified.
+- rightField (ee.String|string|null) Required — A selector for the right operand. Should not be specified if rightValue is specified.
+- leftValue (ee.String|string|null) Required — The value of the left operand. Should not be specified if leftField is specified.
+- asymmetry (string) Default "gt" — The type of asymmetry. ('gt','lt','gte','lte','none')
+- Return (ee.Filter)  — Return
+license: MIT
+
+## oeel.Geometry.fromText
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Geometry/fromText/
+
+This function create a polygon with some specific text.
+
+`oeel.Geometry.fromText(text, font, fontSize, position, rotation, shiftB, shiftA)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Geometry/fromText
+- text (string|ee.String) Required — The text of the geometry
+- font (string|ee.String|ee.FeatureCollection) Default "uprojects/openearthengine/assets/Fonts/Helvetica" — The font to use
+- fontSize (integer|ee.Number) Default 1 — The font size
+- position (string|ee.String) Default "centter-center" — Set how to aligne the text.  ('top-right', 'top-center', 'top-left', 'bottom-right', ...)
+- rotation (integer|ee.Number) Default 0 — Text angle
+- shiftB (ee.List|object) Default [0, 0] — Text shift before rotation
+- shiftA (ee.List|object) Default [0, 0] — Text shift after rotation
+- Return (ee.Geometry.MultiPolygon)  — Return
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Geometry.geometryWorldwide
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Geometry/geometryWorldwide/
+
+Return a geometry of the all world ⚠️️ Warning : the display may not work but the calculation is still correct
+
+`oeel.Geometry.geometryWorldwide()`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Geometry/geometryWorldwide
+- Return (Geometry.BBox)  — Return
+license: MIT
+contributors: Agathe Archidoit
+
+## oeel.Image.arrayDTW
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/arrayDTW/
+
+Return the DTW (dynamic time warping) between two images for each pixel
+
+`oeel.Image.arrayDTW(A, B, iteration)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Image/arrayDTW
+- A (ee.Image) Required — image to compare
+- B (ee.Image) Required — image to compare
+- iteration (ee.Number|number) Default 100 — maximum between both images dimensions
+- Return (ee.Image)  — Return
+license: LGPL-3.0-or-later
+contributors: Agathe Archidoit, Mathieu Gravey
+
+## oeel.Image.arrayMatrixUnit
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/arrayMatrixUnit/
+
+This function returns an ee.Image with for each pixel a (n,m) matrix of 0 with a single 1 in the position (i,j)
+
+`oeel.Image.arrayMatrixUnit(N, M, I, J)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Image/arrayMatrixUnit
+- N (ee.Image) Required — number of rows
+- M (ee.Image) Required — number of columns
+- I (ee.Image) Required — row index (0 indexed)
+- J (ee.Image) Required — column index (0 indexed)
+- Return (ee.Image)  — Return
+- [matrixUnit](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:matrixUnit)
+license: MIT
+contributors: Agathe Archidoit, Mathieu Gravey
+
+## oeel.Image.inverseDistanceInterpolation
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/inverseDistanceInterpolation/
+
+Compute a gap filling interpolation using inverse distance weighting. It returns a function, or apply on an image if "image" is informed and return the result of the computation.
+
+`oeel.Image.inverseDistanceInterpolation(radius, power, useConvolution, image, imageCollection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Image/inverseDistanceInterpolation
+- radius (integer) Default 10 — The radius of the windows used to get neighbors.
+- power (number) Default 2 — The power of the inverse distance
+- useConvolution (boolean) Default true — Use traditional neighborhood reduction or convolution
+- image (ee.Image) Optional — The image on which to run the computation
+- imageCollection (ee.ImageCollection) Optional — The image collection on which to run the computation
+- Return (function|ee.Image)  — Return
+- [gap-filling](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:gap-filling)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Image.kriging
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/kriging/
+
+Compute a gap filling interpolation using kriging. It returns a function, or apply on an image if "image" is informed and return the result of the computation.
+
+`oeel.Image.kriging(covFun, radius, skipInfomed, kernel, image, imageCollection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Image/kriging
+- covFun (function) Required — The covariance function,fun(ee.Array)
+- radius (integer) Default 10 — The radius of the windows used to get neighbors.
+- skipInfomed (boolean) Default true — Do not compute on informed locations. To set to false in presence of a kernel with a 0 in the center
+- kernel (ee.Kernel|ee.Array) Optional — Neighbors with weight equal to 0 are ignored, the size needs to be compatible with the radius.
+- image (ee.Image) Optional — The image on which to run the computation.
+- imageCollection (ee.ImageCollection) Optional — The image collection on which to run the computation
+- Return (function|ee.Image)  — Return
+- [gap-filling](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:gap-filling)
+- [kriging](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:kriging)
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.Image.propertyAsBand
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/propertyAsBand/
+
+Create new bands to an image from properties of this image.
+
+`oeel.Image.propertyAsBand(image, properties)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Image/propertyAsBand
+- image (ee.Image) Required — image to add band of properties
+- properties (object) Required — list of properties to interpret as bands
+- Return (ee.Image)  — Return
+license: LGPL-3.0-or-later
+contributors: Agathe Archidoit, Mathieu Gravey
+
+## oeel.Image.semivariogram
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Image/semivariogram/
+
+Compute the semivariogram
+
+`oeel.Image.semivariogram(input, region, radius)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Image/semivariogram
+- input (ee.Image|ee.ImageCollection) Required — Single band image or imageCollection on which to run the computation.
+- region (ee.Geometry) Required — The region on which to compute the variogram
+- radius (integer) Default 10 — The radius of the windows used to get neighbors.
+- Return (ee.FeatureCollection)  — Return
+- [kriging](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:kriging)
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.ImageCollection.enhancingCollection
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/enhancingCollection/
+
+An algorithm that enhances a collection using another one. Merging image one to one.
+
+`oeel.ImageCollection.enhancingCollection(collection, enhancingCollection, matchingProperty, customFunction)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/ImageCollection/enhancingCollection
+- collection (ee.ImageCollection) Required — The collection to enhance
+- enhancingCollection (ee.ImageCollection) Required — The collection to use to enhance
+- matchingProperty (string) Default "system:index" — The property to use to do the matching
+- customFunction (function) Optional — A custom function to merge the two images function(im1,im2) (default: addBands).
+- Return (ee.ImageCollection)  — Return
+license: MIT
+
+## oeel.ImageCollection.fromSingleImage
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/fromSingleImage/
+
+Load an image as collection.
+
+`oeel.ImageCollection.fromSingleImage(args)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/ImageCollection/fromSingleImage
+- args (ee.Image|string|ee.String) Required — The assetID
+- Return (ee.ImageCollection)  — Return
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.ImageCollection.medoid
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/medoid/
+
+This compute the medoid value of a collection
+
+`oeel.ImageCollection.medoid(imageCollection, bandSelector, method)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/ImageCollection/medoid
+- imageCollection (ee.ImageCollection) Required — The collection which to apply the reduction
+- bandSelector (string|ee.String|ee.List|object) Default ".*" — A band selector to select which band to use in the metric
+- method (string) Default "euclidean" — One of the distance metric: absolute (L1, much slower), euclidean (L2, default), median (something used in https://www.doi.org/10.3390/rs10050691 🤷)
+- Return (ee.Image)  — Return
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.ImageCollection.movingWindow
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/movingWindow/
+
+MovingWindows
+
+`oeel.ImageCollection.movingWindow(collection, filter, reducer, copyProperties, estimationCollection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/ImageCollection/movingWindow
+- collection (ee.ImageCollection) Required — The image collection on which to perform the moving windows
+- filter (ee.Filter) Required — The moving windows filter
+- reducer (ee.Reducer|function) Default "ee.Reducer.mean()" — The reducer
+- copyProperties (boolean) Default true — Should the properties be added
+- estimationCollection (ee.Collection) Optional — Specify the collection where to do the estimations (by default use the main collection)
+- Return (ee.ImageCollection)  — Return
+- [movingWindow](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:movingWindow)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.ImageCollection.OtsuThreshold
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/OtsuThreshold/
+
+Compute the Otsu's threshold along a collection
+
+`oeel.ImageCollection.OtsuThreshold(imageCollection, selectBand, mode, nbThreshold, thresholdsCollection, getCoefCollection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/ImageCollection/OtsuThreshold
+- imageCollection (ee.ImageCollection) Required — The imageCollection
+- selectBand (string|integer) Default 0 — The bands for thresholding
+- mode (string) Default "sequence" — Select the mdoe between to compute potential values ("sequence|percentile|explicite"
+- nbThreshold (integer) Default 100 — To use if the mode is sequence or percentile, to set the number of thresholds
+- thresholdsCollection (ee.ImageCollection) Optional — To use if the mode is explicite, an image collection of threshold
+- getCoefCollection (boolean) Optional — To get the imageCollection of the score and threshold
+- Return (ee.Image|ee.ImageCollection)  — Return
+- [OstuMODIS](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:OstuMODIS)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.ImageCollection.SavatskyGolayFilter
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/SavatskyGolayFilter/
+
+Pass a Savatsky-Golay filter along the image collection
+
+`oeel.ImageCollection.SavatskyGolayFilter(collection, filter, distanceFunction, degree, bandOfInterest, EstimationCollection)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/ImageCollection/SavatskyGolayFilter
+- collection (ee.ImageCollection) Required — The image collection on which to perform the filtering
+- filter (ee.Filter) Required — The moving windows filter
+- distanceFunction (function) Required — A lambda function that specifies how to compute distance between two images that return an ee.Image (or an ee.Number to add); function(ee.Image(infromedImage),ee.Image(estimationImage))
+- degree (integer) Default 3 — Polynomial degree, odd number >2
+- bandOfInterest (ee.List|object) Default [".*"] — Band selectors, by default all of them
+- EstimationCollection (ee.Collection) Optional — Specify the collection where to do the estimations (by default use the main collection)
+- Return (ee.ImageCollection)  — Return
+- [MODISFiltering](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:MODISFiltering)
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.ImageCollection.toArrayPerBandWithMask
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/ImageCollection/toArrayPerBandWithMask/
+
+Concatenates multiple images into a single array image without masking the result if some inputs are masked
+
+`oeel.ImageCollection.toArrayPerBandWithMask(imCol)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/ImageCollection/toArrayPerBandWithMask
+- imCol (ee.ImageCollection) Required — ImageCollection containing the images to concatenate
+- Return (ee.Image)  — Return
+license: LGPL-3.0-or-later
+contributors: Agathe Archidoit, Mathieu Gravey
+
+## oeel.Map.mapshot
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/mapshot/
+
+To take a mapshot of a given ui.Map
+
+`oeel.Map.mapshot(Map, scalingFactor, mode, geometry, name, northSymbol, displayScale)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Map/mapshot
+- Map (object) Optional — The Map to mapshot
+- scalingFactor (number) Optional — A factor to scale resolution compared to the displayed
+- mode (string) Optional — Select the output mode (widget, URL, ExportDrive, ee.Image )
+- geometry (ee.Geometry) Optional — Geometry of export, default same as Map
+- name (string) Optional — Name used in ExportDrive mode
+- northSymbol (string) Optional — Add a North symbol (e.g., "arrow-top-right")
+- displayScale (string) Optional — Add a scale in metric system (e.g., "top-left", "bottom-center-reverseColor", don't use the same as the arrow
+- Return (object|ee.Image|string)  — Return
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Map.scaleLayer
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/scaleLayer/
+
+Genrate a layer with the scale of the Map
+
+`oeel.Map.scaleLayer(mapScale, point, size, color1, color2, scale, direction)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Map/scaleLayer
+Experimental function
+- mapScale (number|ee.Number) Required — The scale of the Map, e.g.,Map.getScale()
+- point (ee.Geometry) Required — The position where to add scale
+- size (integer) Default 3 — The length of the map scale
+- color1 (string) Default "black" — The first color
+- color2 (string) Default "white" — The second color
+- scale (integer) Default 15 — The height of the map scale
+- direction (string) Default "left" — The position regarding the point (left, center, right)
+- Return (object)  — Return
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Map.scaleWidget
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/scaleWidget/
+
+Genrate a widget with the scale of the Map
+
+`oeel.Map.scaleWidget(Map, size, color1, color2, scale, position)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Map/scaleWidget
+- Map (object) Optional — The reference Map
+- size (integer) Default 3 — The length of the map scale
+- color1 (string) Default "black" — The first color
+- color2 (string) Default "white" — The second color
+- scale (integer) Default 11 — The height of the map scale
+- position (string) Default "bottom-right" — The widget position
+- Return (object)  — Return
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.Map.symbol
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Map/symbol/
+
+Generate symbol to put on a map, like compass and arrows
+
+`oeel.Map.symbol(symbol, mode, scale, colorFont, colorSymbol1, colorSymbol2, widgetScale, point)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Map/symbol
+- symbol (string) Required — Symbol type: arrow | compass
+- mode (string) Default "widget" — As a "widget" or "image"
+- scale (number) Default 1 — Size factor
+- colorFont (string) Default "black" — Color of the font
+- colorSymbol1 (string) Default "black" — Color of the symbol
+- colorSymbol2 (string) Default "white" — Second color of the symbol
+- widgetScale (number) Default 1 — Size if the widget (1.00= 100 pixels height)
+- point (ee.Geometry) Optional — Center of the symbole, ignored in widget mode
+- Return (ee.Image|object)  — Return
+license: MIT
+contributors: Mathieu Gravey
+
+## oeel.plotly.barChart
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/barChart/
+
+Return a grouped/stacked bar chart of the properties with their legends and title
+
+`oeel.plotly.barChart(featCol, properties, legendNames, title, barmode)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/barChart
+- featCol (ee.FeatureCollection) Required — array of feature collections that we want properties extracted
+- properties (object) Required — properties we want the bar chart
+- legendNames (object) Optional — legend names of the properties
+- title (string) Optional — title of the bar chart
+- barmode (string) Default "group" — group or stack
+- Return (oeel.Plotly)  — Return
+- [barChart](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:barChart)
+license: LGPL-3.0-or-later
+contributors: Agathe Archidoit
+
+## oeel.plotly.directDraw
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/directDraw/
+
+This function allows to directly communicate with OEEex. I should normally not be directly used.
+
+`oeel.plotly.directDraw(data, layout, transparent, exportFormat, exportName, exportScale)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/directDraw
+- data (object) Required — The data to be ploted.
+- layout (object) Default {} — A plotly layout. Mroe info here: https://plotly.com/javascript/reference/layout/
+- transparent (boolean) Default true — Set the background to transparent.
+- exportFormat (string) Default "png" — Export type: png, svg, jpeg or webp
+- exportName (string) Optional — Export filename
+- exportScale (number) Default 4 — Export scale
+- Return (oeel.PlotlyDisplay)  — Return
+- [2dHistogram](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:2dHistogram)
+- [barChart](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:barChart)
+- [customPlotly](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:customPlotly)
+- [donutChart](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:donutChart)
+- [overlaidHistogram](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:overlaidHistogram)
+- [plotlyScatterPlot](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:plotlyScatterPlot)
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.plotly.donutChart
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/donutChart/
+
+Return a donut chart of the values, with labels and title
+
+`oeel.plotly.donutChart(featCol, property, title, propertyDescription)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/donutChart
+- featCol (ee.FeatureCollection) Required — feature Collection we want the property extracted
+- property (string) Optional — property we want the donut chart
+- title (string) Optional — title of the donut chart
+- propertyDescription (string) Optional — description of the properties
+- Return (oeel.Plotly)  — Return
+- [donutChart](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:donutChart)
+license: LGPL-3.0-or-later
+contributors: Agathe Archidoit
+
+## oeel.plotly.hist2D
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/hist2D/
+
+Generate 2D histogram plot from fixed2DHistogram.
+
+`oeel.plotly.hist2D(histogram2D, legendName, transpose)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/hist2D
+- histogram2D (ee.ComputedObject|ee.Dictionary) Required — A 2D histogram dictionary generated with ee.Reducer.fixed2DHistogram
+- legendName (string|ee.String) Required — The name for the legend
+- transpose (boolean) Default false — To transpose the XY axes
+- Return (oeel.Plotly)  — Return
+- [2dHistogram](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:2dHistogram)
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.plotly.histogram
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/histogram/
+
+Return the overlaid histogram of the properties, with their legends and title
+
+`oeel.plotly.histogram(featCol, properties, legendNames, title, bargap)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/histogram
+- featCol (ee.FeatureCollection) Required — feature collection to extract properties
+- properties (object) Required — properties we want the histogram
+- legendNames (object) Optional — legend names of the properties
+- title (string) Optional — title of the histogram
+- bargap (bool) Default true — if you want a bargap or not
+- Return (oeel.Plotly)  — Return
+- [overlaidHistogram](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:overlaidHistogram)
+license: LGPL-3.0-or-later
+contributors: Agathe Archidoit
+
+## oeel.plotly.plot
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/plot/
+
+Create a empty plot object to get Plotly plots
+
+`oeel.plotly.plot()`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/plot
+- Return (oeel.Plotly)  — Return
+- [2dHistogram](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:2dHistogram)
+- [barChart](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:barChart)
+- [customPlotly](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:customPlotly)
+- [donutChart](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:donutChart)
+- [overlaidHistogram](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:overlaidHistogram)
+- [plotlyScatterPlot](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:plotlyScatterPlot)
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.plotly.sankeyDiagram
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/sankeyDiagram/
+
+Create a Sankey Diagrams.
+
+`oeel.plotly.sankeyDiagram(imageCollection, classRange, region, scale, xProperty, band, colors)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/sankeyDiagram
+- imageCollection (ee.ImageCollection) Required — The input image collection
+- classRange (object) Required — An object with the min and max, additionally step cna be defined as well {min:0 max:10}
+- region (ee.Geometry|ee.GeometryCollection|ee.Feature) Required — Region to consider
+- scale (number|ee.Number) Default 1000 — Scale of the analysis
+- xProperty (string|ee.String) Default "system:time_start" — The X property. This property is expected to be unique
+- band (number|string|ee.String|ee.Number) Default 0 — Band name for an ImageCollection
+- colors (object[ee.List) Optional — A list of color
+- Return (oeel.Plotly)  — Return
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.plotly.scatter
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/plotly/scatter/
+
+Generate a scatter plot from a feature collection
+
+`oeel.plotly.scatter(features, legendName, xProperty, yProperty, cProperty, sProperty, tProperty, textFont)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/plotly/scatter
+- features (ee.Collection) Required — The feature collection that contains the data to plot.
+- legendName (string|ee.String) Required — The data name for the legend.
+- xProperty (string|ee.String) Required — The X-axis property
+- yProperty (string|ee.String) Required — The Y-axis property
+- cProperty (string|ee.String) Optional — The color property
+- sProperty (string|ee.String|number|ee.Number) Optional — The size property
+- tProperty (string|ee.String) Optional — The text property
+- textFont (string|ee.String) Optional — The font property
+- Return (oeel.Plotly)  — Return
+- [plotlyScatterPlot](https://code.earthengine.google.com/?scriptPath=users/OEEL/examples:plotlyScatterPlot)
+license: LGPL-3.0-or-later
+contributors: Mathieu Gravey
+
+## oeel.Python.require
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Python/require/
+
+This function is designed to load and utilize Python functions within the JavaScript environment of the Earth Engine (EE) Code Editor.
+
+`oeel.Python.require(path, pkgs)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Python/require
+- path (string) Required — This is the Earth Engine path to the file that contains the Python function.
+- pkgs (object) Optional — Containing the names of packages that need to be installed beforeloading the file.
+- Return (object)  — Return
+license: LGPL-3.0-or-later
+
+## oeel.Python.run
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/Python/run/
+
+This function enables the execution of Python code directly from the JavaScript environment within the Earth Engine (EE) Code Editor
+
+`oeel.Python.run(code, variableDictionary, pkgs)`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/Python/run
+- code (string) Required — The Python code you wish to run.
+- variableDictionary (object) Optional — JS to Python mapped variables, enabling you to pass variables into the Python context. Essentially, it's a dictionary of {pythonVariableName: theValue} pairs.
+- pkgs (object) Optional — Containing the names of packages that need to be installed before executing the code.
+license: LGPL-3.0-or-later
+
+## oeel.util.addTimePrototype
+
+https://www.open-geocomputing.org/OpenEarthEngineLibrary/reference/util/addTimePrototype/
+
+Provide a client (don't use getInfo()) date prototype for yyyymmdd and yyyymmdd_hhmm. To use as: new Date().yyyymmdd_hhmm() OR new Date().yyyymmdd()
+
+`oeel.util.addTimePrototype()`
+
+Source: https://github.com/open-geocomputing/OpenEarthEngineLibrary/blob/master/util/addTimePrototype
+license: MIT
+contributors: Mathieu Gravey

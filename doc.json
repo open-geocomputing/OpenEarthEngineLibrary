@@ -1,2561 +1,2561 @@
 {
-    "ImageCollection": {
-        "toArrayPerBandWithMask": {
-            "inputs": [
-                {
-                    "name": "imCol",
-                    "description": "ImageCollection containing the images to concatenate",
-                    "type": "ee.ImageCollection",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "toArrayPerBandWithMask",
-                "license": "LGPL-3.0-or-later",
-                "description": "Concatenates multiple images into a single array image without masking the result if some inputs are masked",
-                "contributors": [
-                    "Agathe Archidoit",
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".ImageCollection.toArrayPerBandWithMask"
-        },
-        "OtsuThreshold": {
-            "inputs": [
-                {
-                    "name": "imageCollection",
-                    "description": "The imageCollection",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "selectBand",
-                    "description": "The bands for thresholding",
-                    "type": "string|integer",
-                    "defaultValue": 0,
-                    "optional": false
-                },
-                {
-                    "name": "mode",
-                    "description": "Select the mdoe between to compute potential values (\"sequence|percentile|explicite\"",
-                    "type": "string",
-                    "defaultValue": "sequence",
-                    "optional": false
-                },
-                {
-                    "name": "nbThreshold",
-                    "description": "To use if the mode is sequence or percentile, to set the number of thresholds",
-                    "type": "integer",
-                    "defaultValue": 100,
-                    "optional": false
-                },
-                {
-                    "name": "thresholdsCollection",
-                    "description": "To use if the mode is explicite, an image collection of threshold",
-                    "type": "ee.ImageCollection",
-                    "optional": true
-                },
-                {
-                    "name": "getCoefCollection",
-                    "description": "To get the imageCollection of the score and threshold",
-                    "type": "boolean",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image|ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "OtsuThreshold",
-                "license": "MIT",
-                "description": "Compute the Otsu's threshold along a collection",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".ImageCollection.OtsuThreshold"
-        },
-        "movingWindow": {
-            "inputs": [
-                {
-                    "name": "collection",
-                    "description": "The image collection on which to perform the moving windows",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "filter",
-                    "description": "The moving windows filter",
-                    "type": "ee.Filter",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "reducer",
-                    "description": "The reducer",
-                    "type": "ee.Reducer|function",
-                    "defaultValue": "ee.Reducer.mean()",
-                    "optional": false
-                },
-                {
-                    "name": "copyProperties",
-                    "description": "Should the properties be added",
-                    "type": "boolean",
-                    "defaultValue": true,
-                    "optional": false
-                },
-                {
-                    "name": "estimationCollection",
-                    "description": "Specify the collection where to do the estimations (by default use the main collection)",
-                    "type": "ee.Collection",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "movingWindows",
-                "license": "MIT",
-                "description": "MovingWindows",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".ImageCollection.movingWindow"
-        },
-        "SavatskyGolayFilter": {
-            "inputs": [
-                {
-                    "name": "collection",
-                    "description": "The image collection on which to perform the filtering",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "filter",
-                    "description": "The moving windows filter",
-                    "type": "ee.Filter",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "distanceFunction",
-                    "description": "A lambda function that specifies how to compute distance between two images that return an ee.Image (or an ee.Number to add); function(ee.Image(infromedImage),ee.Image(estimationImage))",
-                    "type": "function",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "degree",
-                    "description": "Polynomial degree, odd number >2",
-                    "type": "integer",
-                    "defaultValue": 3,
-                    "optional": false
-                },
-                {
-                    "name": "bandOfInterest",
-                    "description": "Band selectors, by default all of them",
-                    "type": "ee.List|object",
-                    "defaultValue": [
-                        ".*"
-                    ],
-                    "optional": false
-                },
-                {
-                    "name": "EstimationCollection",
-                    "description": "Specify the collection where to do the estimations (by default use the main collection)",
-                    "type": "ee.Collection",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "SavatskyGolayTimeFilter",
-                "license": "MIT",
-                "description": "Pass a Savatsky-Golay filter along the image collection",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".ImageCollection.SavatskyGolayFilter"
-        },
-        "medoid": {
-            "inputs": [
-                {
-                    "name": "imageCollection",
-                    "description": "The collection which to apply the reduction",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "bandSelector",
-                    "description": "A band selector to select which band to use in the metric",
-                    "type": "string|ee.String|ee.List|object",
-                    "defaultValue": ".*",
-                    "optional": false
-                },
-                {
-                    "name": "method",
-                    "description": "One of the distance metric: absolute (L1, much slower), euclidean (L2, default), median (something used in https://www.doi.org/10.3390/rs10050691 🤷) ",
-                    "type": "string",
-                    "defaultValue": "euclidean",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "medoid",
-                "license": "LGPL-3.0-or-later",
-                "description": "This compute the medoid value of a collection",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".ImageCollection.medoid"
-        },
-        "enhancingCollection": {
-            "inputs": [
-                {
-                    "name": "collection",
-                    "description": "The collection to enhance",
-                    "type": "ee.ImageCollection",
-                    "optional": false
-                },
-                {
-                    "name": "enhancingCollection",
-                    "description": "The collection to use to enhance",
-                    "type": "ee.ImageCollection",
-                    "optional": false
-                },
-                {
-                    "name": "matchingProperty",
-                    "description": "The property to use to do the matching",
-                    "type": "string",
-                    "defaultValue": "system:index",
-                    "optional": false
-                },
-                {
-                    "name": "customFunction",
-                    "description": "A custom function to merge the two images function(im1,im2) (default: addBands).",
-                    "type": "function",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "enhancingCollection",
-                "license": "MIT",
-                "description": "An algorithm that enhances a collection using another one. Merging image one to one."
-            },
-            "fullPath": ".ImageCollection.enhancingCollection"
-        },
-        "fromSingleImage": {
-            "inputs": [
-                {
-                    "name": "args",
-                    "description": "The assetID",
-                    "type": "ee.Image|string|ee.String",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.ImageCollection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "example",
-                "license": "MIT",
-                "description": "Load an image as collection.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".ImageCollection.fromSingleImage"
+  "Algorithms": {
+    "Landsat": {
+      "cropToOverlapFree": {
+        "fullPath": ".Algorithms.Landsat.cropToOverlapFree",
+        "inputs": [
+          {
+            "defaultValue": null,
+            "description": "Homogeneous Landsat image collection to crop with the matching cleaned WRS path/row geometry. The collection is assumed to use one WRS system.",
+            "name": "landsatCollection",
+            "optional": false,
+            "type": "ee.ImageCollection"
+          },
+          {
+            "defaultValue": null,
+            "description": "Input collection with each image clipped to its matching cleaned WRS path/row geometry.",
+            "name": "Return",
+            "optional": true,
+            "type": "ee.ImageCollection"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Crops every image in a homogeneous Landsat collection to its matching buffered overlap-free WRS path/row geometry.",
+          "license": "MIT",
+          "name": "cropToOverlapFree"
         }
+      }
     },
-    "Date": {
-        "sunRiseSet": {
-            "inputs": [
-                {
-                    "name": "time",
-                    "description": "Time for sun position computation (ee.Date)",
-                    "type": "ee.Date|number",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "angle",
-                    "description": "Solar elevation angle image in degrees (default is ee.Image(90.833))",
-                    "type": "ee.Image|ee.Number|number",
-                    "defaultValue": 90.833,
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "sunRiseSet",
-                "license": "LGPL-3.0-or-later",
-                "description": "Computes sunrise and sunset times (in hours) for a given time. The angle input defaults to ee.Image(90.833) corresponding to the standard solar elevation for sunrise/sunset.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Date.sunRiseSet"
-        },
-        "sunPosition": {
-            "inputs": [
-                {
-                    "name": "time",
-                    "description": "Time for sun position computation (ee.Date)",
-                    "type": "ee.Date|number",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "sunPosition",
-                "license": "LGPL-3.0-or-later",
-                "description": "Computes sun position angles (zenith, azimuth, elevation) for a given time. The azimuth is in clockwise form from north (like Landsat).",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Date.sunPosition"
+    "MODIS": {
+      "terrainShadow": {
+        "fullPath": ".Algorithms.MODIS.terrainShadow",
+        "inputs": [
+          {
+            "description": "the DEM to use",
+            "name": "dem",
+            "optional": false,
+            "type": "ee.Image"
+          },
+          {
+            "defaultValue": 10,
+            "description": "The radius of the kernel",
+            "name": "kernelHalfSize",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "description": "A MODIS image",
+            "name": "image",
+            "optional": true,
+            "type": "ee.Image"
+          },
+          {
+            "description": "The MODIS collection on which to run the computation",
+            "name": "imageCollection",
+            "optional": true,
+            "type": "ee.ImageCollection"
+          },
+          {
+            "defaultValue": null,
+            "description": "Return",
+            "name": "Return",
+            "optional": true,
+            "type": "function"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Compute the terrain shadow of MODIS images",
+          "license": "MIT",
+          "name": "terrainShadow"
         }
+      }
     },
-    "Algorithms": {
-        "MODIS": {
-            "terrainShadow": {
-                "inputs": [
-                    {
-                        "name": "dem",
-                        "description": "the DEM to use",
-                        "type": "ee.Image",
-                        "optional": false
-                    },
-                    {
-                        "name": "kernelHalfSize",
-                        "description": "The radius of the kernel",
-                        "type": "number",
-                        "defaultValue": 10,
-                        "optional": false
-                    },
-                    {
-                        "name": "image",
-                        "description": "A MODIS image",
-                        "type": "ee.Image",
-                        "optional": true
-                    },
-                    {
-                        "name": "imageCollection",
-                        "description": "The MODIS collection on which to run the computation",
-                        "type": "ee.ImageCollection",
-                        "optional": true
-                    },
-                    {
-                        "name": "Return",
-                        "description": "Return",
-                        "type": "function",
-                        "defaultValue": null,
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "terrainShadow",
-                    "license": "MIT",
-                    "description": "Compute the terrain shadow of MODIS images",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Algorithms.MODIS.terrainShadow"
-            }
-        },
-        "Sentinel2": {
-            "cloudfree": {
-                "inputs": [
-                    {
-                        "name": "maxCloud",
-                        "description": "The threshold to remove clouds (in percent of the probability).",
-                        "type": "number",
-                        "defaultValue": 20,
-                        "optional": false
-                    },
-                    {
-                        "name": "S2Collection",
-                        "description": "The Sentinel 2 collection (default: ee.ImageCollection(\"COPERNICUS/S2_SR\"))",
-                        "type": "ee.ImageCollection",
-                        "optional": true
-                    },
-                    {
-                        "name": "Return",
-                        "description": "Return",
-                        "type": "ee.ImageCollection",
-                        "defaultValue": null,
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "cloudfree",
-                    "license": "MIT",
-                    "description": "Apply the cloud maks described in https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_CLOUD_PROBABILITY",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Algorithms.Sentinel2.cloudfree"
-            }
-        },
-        "Landsat": {
-            "cropToOverlapFree": {
-                "inputs": [
-                    {
-                        "name": "landsatCollection",
-                        "description": "Homogeneous Landsat image collection to crop with the matching cleaned WRS path/row geometry. The collection is assumed to use one WRS system.",
-                        "type": "ee.ImageCollection",
-                        "defaultValue": null,
-                        "optional": false
-                    },
-                    {
-                        "name": "Return",
-                        "description": "Input collection with each image clipped to its matching cleaned WRS path/row geometry.",
-                        "type": "ee.ImageCollection",
-                        "defaultValue": null,
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "cropToOverlapFree",
-                    "license": "MIT",
-                    "description": "Crops every image in a homogeneous Landsat collection to its matching buffered overlap-free WRS path/row geometry.",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Algorithms.Landsat.cropToOverlapFree"
-            }
-        },
-        "Sentinel1": {
-            "removeS1BlackBorders": {
-                "inputs": [
-                    {
-                        "name": "threshold",
-                        "description": "The threshold to remove the black border. ( A number or a parameter name) ",
-                        "type": "number|string|ee.Number",
-                        "defaultValue": -25,
-                        "optional": false
-                    },
-                    {
-                        "name": "image",
-                        "description": "The image on which to run the computation",
-                        "type": "ee.Image",
-                        "optional": true
-                    },
-                    {
-                        "name": "Return",
-                        "description": "Return",
-                        "type": "function|ee.Image",
-                        "defaultValue": null,
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "removeS1BlackBorders",
-                    "license": "MIT",
-                    "description": "Remove black borders of Sentinel 1 images.",
-                    "experimental": true,
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Algorithms.Sentinel1.removeS1BlackBorders"
-            }
+    "Sentinel1": {
+      "removeS1BlackBorders": {
+        "fullPath": ".Algorithms.Sentinel1.removeS1BlackBorders",
+        "inputs": [
+          {
+            "defaultValue": -25,
+            "description": "The threshold to remove the black border. ( A number or a parameter name) ",
+            "name": "threshold",
+            "optional": false,
+            "type": "number|string|ee.Number"
+          },
+          {
+            "description": "The image on which to run the computation",
+            "name": "image",
+            "optional": true,
+            "type": "ee.Image"
+          },
+          {
+            "defaultValue": null,
+            "description": "Return",
+            "name": "Return",
+            "optional": true,
+            "type": "function|ee.Image"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Remove black borders of Sentinel 1 images.",
+          "experimental": true,
+          "license": "MIT",
+          "name": "removeS1BlackBorders"
         }
+      }
     },
-    "plotly": {
-        "directDraw": {
-            "inputs": [
-                {
-                    "name": "data",
-                    "description": "The data to be ploted.",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "layout",
-                    "description": "A plotly layout. Mroe info here: https://plotly.com/javascript/reference/layout/",
-                    "type": "object",
-                    "defaultValue": {},
-                    "optional": false
-                },
-                {
-                    "name": "transparent",
-                    "description": "Set the background to transparent.",
-                    "type": "boolean",
-                    "defaultValue": true,
-                    "optional": true
-                },
-                {
-                    "name": "exportFormat",
-                    "description": "Export type: png, svg, jpeg or webp",
-                    "type": "string",
-                    "defaultValue": "png",
-                    "optional": true
-                },
-                {
-                    "name": "exportName",
-                    "description": "Export filename",
-                    "type": "string",
-                    "optional": true
-                },
-                {
-                    "name": "exportScale",
-                    "description": "Export scale",
-                    "type": "number",
-                    "defaultValue": 4,
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.PlotlyDisplay",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "directDraw",
-                "license": "LGPL-3.0-or-later",
-                "description": "This function allows to directly communicate with OEEex. I should normally not be directly used.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".plotly.directDraw"
-        },
-        "histogram": {
-            "inputs": [
-                {
-                    "name": "featCol",
-                    "description": "feature collection to extract properties",
-                    "type": "ee.FeatureCollection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "properties",
-                    "description": "properties we want the histogram",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "legendNames",
-                    "description": "legend names of the properties",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "title",
-                    "description": "title of the histogram",
-                    "type": "string",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "bargap",
-                    "description": "if you want a bargap or not",
-                    "type": "bool",
-                    "defaultValue": true,
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.Plotly",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "histogram",
-                "license": "LGPL-3.0-or-later",
-                "description": "Return the overlaid histogram of the properties, with their legends and title",
-                "contributors": [
-                    "Agathe Archidoit"
-                ]
-            },
-            "fullPath": ".plotly.histogram"
-        },
-        "plot": {
-            "inputs": [
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.Plotly",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "plot",
-                "license": "LGPL-3.0-or-later",
-                "description": "Create a empty plot object to get Plotly plots",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".plotly.plot"
-        },
-        "hist2D": {
-            "inputs": [
-                {
-                    "name": "histogram2D",
-                    "description": "A 2D histogram dictionary generated with ee.Reducer.fixed2DHistogram",
-                    "type": "ee.ComputedObject|ee.Dictionary",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "legendName",
-                    "description": "The name for the legend",
-                    "type": "string|ee.String",
-                    "optional": false
-                },
-                {
-                    "name": "transpose",
-                    "description": "To transpose the XY axes ",
-                    "type": "boolean",
-                    "defaultValue": false,
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.Plotly",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "hist2D",
-                "license": "LGPL-3.0-or-later",
-                "description": "Generate 2D histogram plot from fixed2DHistogram.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".plotly.hist2D"
-        },
-        "scatter": {
-            "inputs": [
-                {
-                    "name": "features",
-                    "description": "The feature collection that contains the data to plot.",
-                    "type": "ee.Collection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "legendName",
-                    "description": "The data name for the legend.",
-                    "type": "string|ee.String",
-                    "optional": false
-                },
-                {
-                    "name": "xProperty",
-                    "description": "The X-axis property",
-                    "type": "string|ee.String",
-                    "optional": false
-                },
-                {
-                    "name": "yProperty",
-                    "description": "The Y-axis property",
-                    "type": "string|ee.String",
-                    "optional": false
-                },
-                {
-                    "name": "cProperty",
-                    "description": "The color property",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "sProperty",
-                    "description": "The size property",
-                    "type": "string|ee.String|number|ee.Number",
-                    "optional": true
-                },
-                {
-                    "name": "tProperty",
-                    "description": "The text property",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "textFont",
-                    "description": "The font property",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.Plotly",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "scatter",
-                "license": "LGPL-3.0-or-later",
-                "description": "Generate a scatter plot from a feature collection",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".plotly.scatter"
-        },
-        "barChart": {
-            "inputs": [
-                {
-                    "name": "featCol",
-                    "description": "array of feature collections that we want properties extracted",
-                    "type": "ee.FeatureCollection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "properties",
-                    "description": "properties we want the bar chart",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "legendNames",
-                    "description": "legend names of the properties",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "title",
-                    "description": "title of the bar chart",
-                    "type": "string",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "barmode",
-                    "description": "group or stack",
-                    "type": "string",
-                    "defaultValue": "group",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.Plotly",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "barChart",
-                "license": "LGPL-3.0-or-later",
-                "description": "Return a grouped/stacked bar chart of the properties with their legends and title",
-                "contributors": [
-                    "Agathe Archidoit"
-                ]
-            },
-            "fullPath": ".plotly.barChart"
-        },
-        "donutChart": {
-            "inputs": [
-                {
-                    "name": "featCol",
-                    "description": "feature Collection we want the property extracted",
-                    "type": "ee.FeatureCollection",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "property",
-                    "description": "property we want the donut chart",
-                    "type": "string",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "title",
-                    "description": "title of the donut chart",
-                    "type": "string",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "propertyDescription",
-                    "description": "description of the properties",
-                    "type": "string",
-                    "defaultValue": null,
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.Plotly",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "donutChart",
-                "license": "LGPL-3.0-or-later",
-                "description": "Return a donut chart of the values, with labels and title",
-                "contributors": [
-                    "Agathe Archidoit"
-                ]
-            },
-            "fullPath": ".plotly.donutChart"
-        },
-        "sankeyDiagram": {
-            "inputs": [
-                {
-                    "name": "imageCollection",
-                    "description": "The input image collection",
-                    "type": "ee.ImageCollection",
-                    "optional": false
-                },
-                {
-                    "name": "classRange",
-                    "description": "An object with the min and max, additionally step cna be defined as well {min:0 max:10}",
-                    "type": "object",
-                    "optional": false
-                },
-                {
-                    "name": "region",
-                    "description": "Region to consider",
-                    "type": "ee.Geometry|ee.GeometryCollection|ee.Feature",
-                    "optional": false
-                },
-                {
-                    "name": "scale",
-                    "description": "Scale of the analysis",
-                    "type": "number|ee.Number",
-                    "defaultValue": 1000,
-                    "optional": false
-                },
-                {
-                    "name": "xProperty",
-                    "description": "The X property. This property is expected to be unique",
-                    "type": "string|ee.String",
-                    "defaultValue": "system:time_start",
-                    "optional": false
-                },
-                {
-                    "name": "band",
-                    "description": "Band name for an ImageCollection",
-                    "type": "number|string|ee.String|ee.Number",
-                    "defaultValue": 0,
-                    "optional": false
-                },
-                {
-                    "name": "colors",
-                    "description": "A list of color",
-                    "type": "object[ee.List",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "oeel.Plotly",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "SankeyDiagrams",
-                "license": "LGPL-3.0-or-later",
-                "description": "Create a Sankey Diagrams.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".plotly.sankeyDiagram"
+    "Sentinel2": {
+      "cloudfree": {
+        "fullPath": ".Algorithms.Sentinel2.cloudfree",
+        "inputs": [
+          {
+            "defaultValue": 20,
+            "description": "The threshold to remove clouds (in percent of the probability).",
+            "name": "maxCloud",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "description": "The Sentinel 2 collection (default: ee.ImageCollection(\"COPERNICUS/S2_SR\"))",
+            "name": "S2Collection",
+            "optional": true,
+            "type": "ee.ImageCollection"
+          },
+          {
+            "defaultValue": null,
+            "description": "Return",
+            "name": "Return",
+            "optional": true,
+            "type": "ee.ImageCollection"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Apply the cloud maks described in https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_CLOUD_PROBABILITY",
+          "license": "MIT",
+          "name": "cloudfree"
         }
-    },
-    "Geometry": {
-        "geometryWorldwide": {
-            "inputs": [
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "Geometry.BBox",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "geometryWorldwide",
-                "license": "MIT",
-                "description": "Return a geometry of the all world ⚠️️ Warning : the display may not work but the calculation is still correct",
-                "contributors": [
-                    "Agathe Archidoit"
-                ]
-            },
-            "fullPath": ".Geometry.geometryWorldwide"
+      }
+    }
+  },
+  "Array": {
+    "dtwDistance": {
+      "fullPath": ".Array.dtwDistance",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "array to compare",
+          "name": "X",
+          "optional": false,
+          "type": "ee.Array|ee.List"
         },
-        "fromText": {
-            "inputs": [
-                {
-                    "name": "text",
-                    "description": "The text of the geometry",
-                    "type": "string|ee.String",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "font",
-                    "description": "The font to use",
-                    "type": "string|ee.String|ee.FeatureCollection",
-                    "defaultValue": "uprojects/openearthengine/assets/Fonts/Helvetica",
-                    "optional": false
-                },
-                {
-                    "name": "fontSize",
-                    "description": "The font size",
-                    "type": "integer|ee.Number",
-                    "defaultValue": 1,
-                    "optional": false
-                },
-                {
-                    "name": "position",
-                    "description": "Set how to aligne the text.  ('top-right', 'top-center', 'top-left', 'bottom-right', ...)",
-                    "type": "string|ee.String",
-                    "defaultValue": "centter-center",
-                    "optional": false
-                },
-                {
-                    "name": "rotation",
-                    "description": "Text angle",
-                    "type": "integer|ee.Number",
-                    "defaultValue": 0,
-                    "optional": false
-                },
-                {
-                    "name": "shiftB",
-                    "description": "Text shift before rotation",
-                    "type": "ee.List|object",
-                    "defaultValue": [
-                        0,
-                        0
-                    ],
-                    "optional": false
-                },
-                {
-                    "name": "shiftA",
-                    "description": "Text shift after rotation",
-                    "type": "ee.List|object",
-                    "defaultValue": [
-                        0,
-                        0
-                    ],
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Geometry.MultiPolygon",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "fromText",
-                "license": "MIT",
-                "description": "This function create a polygon with some specific text.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Geometry.fromText"
-        }
-    },
-    "util": {
-        "addTimePrototype": {
-            "inputs": [],
-            "reference": {
-                "name": "addTimePrototype",
-                "license": "MIT",
-                "description": "Provide a client (don't use getInfo()) date prototype for yyyymmdd and yyyymmdd_hhmm. To use as: new Date().yyyymmdd_hhmm() OR new Date().yyyymmdd()",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".util.addTimePrototype"
-        }
-    },
-    "Filter": {
-        "asymmetricMaxDifference": {
-            "inputs": [
-                {
-                    "name": "difference",
-                    "description": "The maximum difference for which the filter will return true.",
-                    "type": "number|ee.Number",
-                    "optional": false
-                },
-                {
-                    "name": "leftField",
-                    "description": "A selector for the left operand. Should not be specified if leftValue is specified.",
-                    "type": "ee.String|string|null",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "rightValue",
-                    "description": "The value of the right operand. Should not be specified if rightField is specified.",
-                    "type": "ee.String|string|null",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "rightField",
-                    "description": "A selector for the right operand. Should not be specified if rightValue is specified.",
-                    "type": "ee.String|string|null",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "leftValue",
-                    "description": "The value of the left operand. Should not be specified if leftField is specified.",
-                    "type": "ee.String|string|null",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "asymmetry",
-                    "description": "The type of asymmetry. ('gt','lt','gte','lte','none')",
-                    "type": "string",
-                    "defaultValue": "gt",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Filter",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "asymmetricMaxDifference",
-                "license": "MIT",
-                "description": "Create an asymetric max difference filter"
-            },
-            "fullPath": ".Filter.asymmetricMaxDifference"
-        }
-    },
-    "debug": {
-        "Terminal": {
-            "inputs": [],
-            "reference": {
-                "name": "Terminal",
-                "license": "LGPL-3.0-or-later",
-                "description": "This feature adds an interactive terminal, which is ideal for debugging code. To use it, simply add <code>eval(oeel.debug.Terminal);</code> to your script. Please note that the dynamic loading of requires is not supported.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".debug.Terminal"
-        }
-    },
-    "Array": {
-        "dtwDistance": {
-            "inputs": [
-                {
-                    "name": "X",
-                    "description": "array to compare",
-                    "type": "ee.Array|ee.List",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "Y",
-                    "description": "other array to compare",
-                    "type": "ee.Array|ee.List",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "number",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "dtwDistance",
-                "license": "LGPL-3.0-or-later",
-                "description": "calculates the Dynamic Time Warping (DTW) between two series, to calculate the distance between them, which means their similarity",
-                "contributors": [
-                    "Mathieu Gravey",
-                    "Agathe Archidoit"
-                ]
-            },
-            "fullPath": ".Array.dtwDistance"
+        {
+          "defaultValue": null,
+          "description": "other array to compare",
+          "name": "Y",
+          "optional": false,
+          "type": "ee.Array|ee.List"
         },
-        "matrixUnit": {
-            "inputs": [
-                {
-                    "name": "n",
-                    "description": "Number of rows",
-                    "type": "number|ee.Number",
-                    "optional": false
-                },
-                {
-                    "name": "m",
-                    "description": "Number of columns",
-                    "type": "number|ee.Number",
-                    "optional": false
-                },
-                {
-                    "name": "i",
-                    "description": "The row index (0 indexed)",
-                    "type": "number|ee.Number",
-                    "optional": false
-                },
-                {
-                    "name": "j",
-                    "description": "The columns index (0 indexed)",
-                    "type": "number|ee.Number",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Array",
-                    "defaultValue": null,
-                    "optional": false
-                }
-            ],
-            "reference": {
-                "name": "matrixUnit",
-                "license": "MIT",
-                "description": "This function returns a (n,m)-dimensions matrix of 0 with a unique 1 at the position (i,j)",
-                "contributors": [
-                    "Agathe Archidoit",
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Array.matrixUnit"
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "number"
         }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey",
+          "Agathe Archidoit"
+        ],
+        "description": "calculates the Dynamic Time Warping (DTW) between two series, to calculate the distance between them, which means their similarity",
+        "license": "LGPL-3.0-or-later",
+        "name": "dtwDistance"
+      }
     },
-    "FeatureCollection": {
-        "fromList": {
-            "inputs": [
-                {
-                    "name": "list",
-                    "description": "The list",
-                    "type": "ee.List",
-                    "optional": false
-                },
-                {
-                    "name": "propertyName",
-                    "description": "The property name. If empty string then it assumes a list of the dictionary.",
-                    "type": "ee.String|string",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.FeatureCollection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "fromList",
-                "license": "MIT",
-                "description": "Convert a List into a FeatureCollection"
-            },
-            "fullPath": ".FeatureCollection.fromList"
+    "matrixUnit": {
+      "fullPath": ".Array.matrixUnit",
+      "inputs": [
+        {
+          "description": "Number of rows",
+          "name": "n",
+          "optional": false,
+          "type": "number|ee.Number"
+        },
+        {
+          "description": "Number of columns",
+          "name": "m",
+          "optional": false,
+          "type": "number|ee.Number"
+        },
+        {
+          "description": "The row index (0 indexed)",
+          "name": "i",
+          "optional": false,
+          "type": "number|ee.Number"
+        },
+        {
+          "description": "The columns index (0 indexed)",
+          "name": "j",
+          "optional": false,
+          "type": "number|ee.Number"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": false,
+          "type": "ee.Array"
         }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit",
+          "Mathieu Gravey"
+        ],
+        "description": "This function returns a (n,m)-dimensions matrix of 0 with a unique 1 at the position (i,j)",
+        "license": "MIT",
+        "name": "matrixUnit"
+      }
+    }
+  },
+  "Date": {
+    "sunPosition": {
+      "fullPath": ".Date.sunPosition",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "Time for sun position computation (ee.Date)",
+          "name": "time",
+          "optional": false,
+          "type": "ee.Date|number"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Computes sun position angles (zenith, azimuth, elevation) for a given time. The azimuth is in clockwise form from north (like Landsat).",
+        "license": "LGPL-3.0-or-later",
+        "name": "sunPosition"
+      }
     },
+    "sunRiseSet": {
+      "fullPath": ".Date.sunRiseSet",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "Time for sun position computation (ee.Date)",
+          "name": "time",
+          "optional": false,
+          "type": "ee.Date|number"
+        },
+        {
+          "defaultValue": 90.833,
+          "description": "Solar elevation angle image in degrees (default is ee.Image(90.833))",
+          "name": "angle",
+          "optional": false,
+          "type": "ee.Image|ee.Number|number"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Computes sunrise and sunset times (in hours) for a given time. The angle input defaults to ee.Image(90.833) corresponding to the standard solar elevation for sunrise/sunset.",
+        "license": "LGPL-3.0-or-later",
+        "name": "sunRiseSet"
+      }
+    }
+  },
+  "Element": {
+    "addTimeProperties": {
+      "fullPath": ".Element.addTimeProperties",
+      "inputs": [
+        {
+          "defaultValue": false,
+          "description": "define each property locally or the absolute cumulated since epoch (01.01.1970)",
+          "name": "sinceEpoch",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "defaultValue": "start",
+          "description": "The name of the variable to use. ‘start’, ‘end’, or ‘both’ are using the system time any other name can be used too.",
+          "name": "timeVariable",
+          "optional": false,
+          "type": "string|object"
+        },
+        {
+          "defaultValue": "UTC",
+          "description": "The time zone.",
+          "name": "timeZone",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "description": "The image on which to add the time properties.",
+          "name": "image",
+          "optional": true,
+          "type": "ee.Image"
+        },
+        {
+          "description": "The feature on which to add the time properties.",
+          "name": "feature",
+          "optional": true,
+          "type": "ee.Feature"
+        },
+        {
+          "description": "The collection on which to add the time properties",
+          "name": "collection",
+          "optional": true,
+          "type": "ee.Collection"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "function|ee.Image|ee.Feature|ee.Collection"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Simply add some time metric (day, month, year ...) derived from system:time_start",
+        "license": "MIT",
+        "name": "addTimeProperties"
+      }
+    }
+  },
+  "Export": {
     "Image": {
-        "arrayDTW": {
-            "inputs": [
-                {
-                    "name": "A",
-                    "description": "image to compare",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "B",
-                    "description": "image to compare",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": false
-                },
-                {
-                    "name": "iteration",
-                    "description": "maximum between both images dimensions",
-                    "type": "ee.Number|number",
-                    "defaultValue": 100,
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "arrayDTW",
-                "license": "LGPL-3.0-or-later",
-                "description": "Return the DTW (dynamic time warping) between two images for each pixel",
-                "contributors": [
-                    "Agathe Archidoit",
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Image.arrayDTW"
-        },
-        "kriging": {
-            "inputs": [
-                {
-                    "name": "covFun",
-                    "description": "The covariance function,fun(ee.Array)",
-                    "type": "function",
-                    "optional": false
-                },
-                {
-                    "name": "radius",
-                    "description": "The radius of the windows used to get neighbors.",
-                    "type": "integer",
-                    "defaultValue": 10,
-                    "optional": false
-                },
-                {
-                    "name": "skipInfomed",
-                    "description": "Do not compute on informed locations. To set to false in presence of a kernel with a 0 in the center",
-                    "type": "boolean",
-                    "defaultValue": true,
-                    "optional": false
-                },
-                {
-                    "name": "kernel",
-                    "description": "Neighbors with weight equal to 0 are ignored, the size needs to be compatible with the radius.",
-                    "type": "ee.Kernel|ee.Array",
-                    "optional": true
-                },
-                {
-                    "name": "image",
-                    "description": "The image on which to run the computation.",
-                    "type": "ee.Image",
-                    "optional": true
-                },
-                {
-                    "name": "imageCollection",
-                    "description": "The image collection on which to run the computation",
-                    "type": "ee.ImageCollection",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "function|ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "kriging",
-                "license": "LGPL-3.0-or-later",
-                "description": "Compute a gap filling interpolation using kriging. It returns a function, or apply on an image if \"image\" is informed and return the result of the computation.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Image.kriging"
-        },
-        "propertyAsBand": {
-            "inputs": [
-                {
-                    "name": "image",
-                    "description": "image to add band of properties",
-                    "type": "ee.Image",
-                    "optional": false
-                },
-                {
-                    "name": "properties",
-                    "description": "list of properties to interpret as bands",
-                    "type": "object",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "propertyAsBand",
-                "license": "LGPL-3.0-or-later",
-                "description": "Create new bands to an image from properties of this image.",
-                "contributors": [
-                    "Agathe Archidoit",
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Image.propertyAsBand"
-        },
-        "inverseDistanceInterpolation": {
-            "inputs": [
-                {
-                    "name": "radius",
-                    "description": "The radius of the windows used to get neighbors.",
-                    "type": "integer",
-                    "defaultValue": 10,
-                    "optional": false
-                },
-                {
-                    "name": "power",
-                    "description": "The power of the inverse distance",
-                    "type": "number",
-                    "defaultValue": 2,
-                    "optional": false
-                },
-                {
-                    "name": "useConvolution",
-                    "description": "Use traditional neighborhood reduction or convolution",
-                    "type": "boolean",
-                    "defaultValue": true,
-                    "optional": false
-                },
-                {
-                    "name": "image",
-                    "description": "The image on which to run the computation",
-                    "type": "ee.Image",
-                    "optional": true
-                },
-                {
-                    "name": "imageCollection",
-                    "description": "The image collection on which to run the computation",
-                    "type": "ee.ImageCollection",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "function|ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "InverseDistanceInterpolation",
-                "license": "MIT",
-                "description": "Compute a gap filling interpolation using inverse distance weighting. It returns a function, or apply on an image if \"image\" is informed and return the result of the computation.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Image.inverseDistanceInterpolation"
-        },
-        "semivariogram": {
-            "inputs": [
-                {
-                    "name": "input",
-                    "description": "Single band image or imageCollection on which to run the computation.",
-                    "type": "ee.Image|ee.ImageCollection",
-                    "optional": false
-                },
-                {
-                    "name": "region",
-                    "description": "The region on which to compute the variogram ",
-                    "type": "ee.Geometry",
-                    "optional": false
-                },
-                {
-                    "name": "radius",
-                    "description": "The radius of the windows used to get neighbors.",
-                    "type": "integer",
-                    "defaultValue": 10,
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.FeatureCollection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "semivariogram",
-                "license": "LGPL-3.0-or-later",
-                "description": "Compute the semivariogram",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Image.semivariogram"
-        },
-        "arrayMatrixUnit": {
-            "inputs": [
-                {
-                    "name": "N",
-                    "description": "number of rows",
-                    "type": "ee.Image",
-                    "optional": false
-                },
-                {
-                    "name": "M",
-                    "description": "number of columns",
-                    "type": "ee.Image",
-                    "optional": false
-                },
-                {
-                    "name": "I",
-                    "description": "row index (0 indexed)",
-                    "type": "ee.Image",
-                    "optional": false
-                },
-                {
-                    "name": "J",
-                    "description": "column index (0 indexed)",
-                    "type": "ee.Image",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "arrayMatrixUnit",
-                "license": "MIT",
-                "description": "This function returns an ee.Image with for each pixel a (n,m) matrix of 0 with a single 1 in the position (i,j)",
-                "contributors": [
-                    "Agathe Archidoit",
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Image.arrayMatrixUnit"
+      "toAsset": {
+        "fullPath": ".Export.Image.toAsset",
+        "inputs": [
+          {
+            "description": "The image to export.",
+            "name": "image",
+            "optional": false,
+            "type": "ee.Image"
+          },
+          {
+            "defaultValue": " ",
+            "description": "A human-readable prefix name for the tasks.",
+            "name": "description",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "description": "The destination asset ID.",
+            "name": "assetId",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "description": "The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to \"mean\". A special key, \".default\" may be used to change the default for all bands.",
+            "name": "pyramidingPolicy",
+            "optional": true,
+            "type": "object"
+          },
+          {
+            "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
+            "name": "dimensions",
+            "optional": true,
+            "type": "number|string"
+          },
+          {
+            "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
+            "name": "region",
+            "optional": true,
+            "type": "ee.Geometry"
+          },
+          {
+            "description": "Resolution in meters per pixel. Defaults to 1000.",
+            "name": "scale",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "CRS to use for the exported image.",
+            "name": "crs",
+            "optional": true,
+            "type": "string|ee.String|ee.Projection"
+          },
+          {
+            "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
+            "name": "crsTransform",
+            "optional": true,
+            "type": "ee.List|string|ee.String"
+          },
+          {
+            "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
+            "name": "maxPixels",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "Size in pixels of the tiles in which this image will be computed. Defaults to 256.",
+            "name": "shardSize",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "Use autoExport",
+            "name": "autoExport",
+            "optional": true,
+            "type": "boolean"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Allow automatic asset image export",
+          "license": "MIT",
+          "name": "toAsset"
         }
-    },
-    "Feature": {
-        "asLabel": {
-            "inputs": [
-                {
-                    "name": "textProperty",
-                    "description": "The text of the geometry",
-                    "type": "string|ee.String",
-                    "optional": false
-                },
-                {
-                    "name": "font",
-                    "description": "The font to use",
-                    "type": "string|ee.String|ee.FeatureCollection",
-                    "defaultValue": "projects/openearthengine/assets/Fonts/Helvetica",
-                    "optional": false
-                },
-                {
-                    "name": "fontSize",
-                    "description": "The font size",
-                    "type": "integer|ee.Number",
-                    "defaultValue": 1,
-                    "optional": false
-                },
-                {
-                    "name": "position",
-                    "description": "Set how to aligne the text.  ('top-right', 'top-center', 'top-left', 'bottom-right', ...)",
-                    "type": "string|ee.String",
-                    "defaultValue": "centter-center",
-                    "optional": false
-                },
-                {
-                    "name": "rotation",
-                    "description": "Text angle",
-                    "type": "integer|ee.Number",
-                    "defaultValue": 0,
-                    "optional": false
-                },
-                {
-                    "name": "shiftB",
-                    "description": "Text shift before rotation",
-                    "type": "ee.List|object",
-                    "defaultValue": [
-                        0,
-                        0
-                    ],
-                    "optional": false
-                },
-                {
-                    "name": "fontProperty",
-                    "description": "Property containing the font to use",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "fontSizeProperty",
-                    "description": "Property containing  the font size",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "positionProperty",
-                    "description": "Property containing the text alignement. ('top-right', 'top-center', 'top-left', 'bottom-right', ...)",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "rotationProperty",
-                    "description": "Property containing the text angle",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "shiftBProperty",
-                    "description": "Property containing the shift before rotation",
-                    "type": "string|ee.String",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "function",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "asLabel",
-                "license": "MIT",
-                "description": "Generate a function that transforms a feature in an annotation /label Feature"
-            },
-            "fullPath": ".Feature.asLabel"
+      },
+      "toDrive": {
+        "fullPath": ".Export.Image.toDrive",
+        "inputs": [
+          {
+            "description": "The image to export.",
+            "name": "image",
+            "optional": false,
+            "type": "ee.Image"
+          },
+          {
+            "defaultValue": " ",
+            "description": "A human-readable prefix name for the tasks.",
+            "name": "description",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "description": "The Google Drive Folder that the export will reside in. Note: (a) if the folder name exists at any level, the output is written to it, (b) if duplicate folder names exist, output is written to the most recently modified folder, (c) if the folder name does not exist, a new folder will be created at the root, and (d) folder names with separators (e.g. 'path/to/file') are interpreted as literal strings, not system paths. Defaults to Drive root.",
+            "name": "folder",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "description": "The filename prefix. May contain letters, numbers, -, _ (no spaces). Defaults to the description.",
+            "name": "fileNamePrefix",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
+            "name": "dimensions",
+            "optional": true,
+            "type": "number|string"
+          },
+          {
+            "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
+            "name": "region",
+            "optional": true,
+            "type": "ee.Geometry"
+          },
+          {
+            "description": "Resolution in meters per pixel. Defaults to 1000.",
+            "name": "scale",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "CRS to use for the exported image.",
+            "name": "crs",
+            "optional": true,
+            "type": "string|ee.String|ee.Projection"
+          },
+          {
+            "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
+            "name": "crsTransform",
+            "optional": true,
+            "type": "ee.List|string|ee.String"
+          },
+          {
+            "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
+            "name": "maxPixels",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "Size in pixels of the tiles in which this image will be computed. Defaults to 256.",
+            "name": "shardSize",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "The dimensions in pixels of each image file, if the image is too large to fit in a single file. May specify a single number to indicate a square shape, or an array of two dimensions to indicate (width,height). Note that the image will still be clipped to the overall image dimensions. Must be a multiple of shardSize.",
+            "name": "fileDimensions",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "If true, skip writing empty (i.e. fully-masked) image tiles. Defaults to false.",
+            "name": "skipEmptyTiles",
+            "optional": true,
+            "type": "boolean"
+          },
+          {
+            "default": "GeoTIFF",
+            "description": "The string file format to which the image is exported. Currently only 'GeoTIFF' and 'TFRecord' are supported, defaults to 'GeoTIFF'.",
+            "name": "fileFormat",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "description": "A dictionary of string keys to format specific options.",
+            "name": "formatOptions",
+            "optional": true,
+            "type": "object"
+          },
+          {
+            "description": "Use autoExport",
+            "name": "autoExport",
+            "optional": true,
+            "type": "boolean"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Allow automatic image export to Google Drive",
+          "license": "MIT",
+          "name": "toDrive"
         }
+      }
     },
-    "data": {
-        "deleteImageCollection": {
-            "inputs": [
-                {
-                    "name": "imageCollectionAssetID",
-                    "description": "The imageCollection to delete",
-                    "type": "string",
-                    "optional": false
-                },
-                {
-                    "name": "keepEmptyCollection",
-                    "description": "Keep the empty collection",
-                    "type": "boolean",
-                    "defaultValue": false,
-                    "optional": false
-                },
-                {
-                    "name": "pageSize",
-                    "description": "Maximum number of elements",
-                    "type": "integer",
-                    "defaultValue": 10,
-                    "optional": false
-                }
-            ],
-            "reference": {
-                "name": "deleteImageCollection",
-                "license": "MIT",
-                "description": "Delete all ee.Image inside an ImageCollection and the ImageCollection.",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".data.deleteImageCollection"
+    "ImageCollection": {
+      "asImageToAsset": {
+        "fullPath": ".Export.ImageCollection.asImageToAsset",
+        "inputs": [
+          {
+            "description": "The imageCollection to export as single ee.Image.",
+            "name": "imageCollection",
+            "optional": false,
+            "type": "ee.ImageCollection"
+          },
+          {
+            "description": "The destination asset ID.",
+            "name": "assetId",
+            "optional": false,
+            "type": "string|ee.String"
+          },
+          {
+            "defaultValue": "myExportImageTask",
+            "description": "A human-readable name of the task. Defaults to \"myExportImageTask\"",
+            "name": "description",
+            "optional": true,
+            "type": "string|ee.String"
+          },
+          {
+            "description": "The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to \"mean\". A special key, \".default\" may be used to change the default for all bands.",
+            "name": "pyramidingPolicy",
+            "optional": true,
+            "type": "Object"
+          },
+          {
+            "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
+            "name": "dimensions",
+            "optional": true,
+            "type": "number|string"
+          },
+          {
+            "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
+            "name": "region",
+            "optional": true,
+            "type": "ee.Geometry"
+          },
+          {
+            "description": "Resolution in meters per pixel. Defaults to 1000.",
+            "name": "scale",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "CRS to use for the exported image.",
+            "name": "crs",
+            "optional": true,
+            "type": "string|ee.String"
+          },
+          {
+            "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
+            "name": "crsTransform",
+            "optional": true,
+            "type": "ee.List|string|ee.String"
+          },
+          {
+            "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
+            "name": "maxPixels",
+            "optional": true,
+            "type": "number"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Creates a batch task to export ImageCollection as an Image raster to an Earth Engine asset. Tasks can be started from the Tasks tab. each image need to have the same bands.",
+          "license": "MIT",
+          "name": "asImageToAsset"
         }
-    },
-    "Export": {
-        "ImageCollection": {
-            "create": {
-                "inputs": [
-                    {
-                        "name": "path",
-                        "description": "Path to teh collection to create",
-                        "type": "string",
-                        "optional": false
-                    },
-                    {
-                        "name": "noError",
-                        "description": "Try to create the collection but if the colelction exist it dosen't fail.",
-                        "type": "boolean",
-                        "defaultValue": true,
-                        "optional": false
-                    }
-                ],
-                "reference": {
-                    "name": "create",
-                    "license": "MIT",
-                    "description": "Create an ImageCollection."
-                },
-                "fullPath": ".Export.ImageCollection.create"
-            },
-            "toAsset": {
-                "inputs": [
-                    {
-                        "name": "imageCollection",
-                        "description": "The imageCollection to export.",
-                        "type": "ee.ImageCollection",
-                        "optional": false
-                    },
-                    {
-                        "name": "nameProperty",
-                        "description": "The property to use as the image name at export",
-                        "type": "string|ee.String",
-                        "defaultValue": "system:index",
-                        "optional": false
-                    },
-                    {
-                        "name": "description",
-                        "description": "A human-readable prefix name for the tasks.",
-                        "type": "string",
-                        "defaultValue": " ",
-                        "optional": false
-                    },
-                    {
-                        "name": "assetId",
-                        "description": "The destination asset ID of teh collection.",
-                        "type": "string",
-                        "optional": false
-                    },
-                    {
-                        "name": "pyramidingPolicy",
-                        "description": "The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to \"mean\". A special key, \".default\" may be used to change the default for all bands.",
-                        "type": "Object",
-                        "optional": true
-                    },
-                    {
-                        "name": "dimensions",
-                        "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
-                        "type": "number|string",
-                        "optional": true
-                    },
-                    {
-                        "name": "region",
-                        "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
-                        "type": "ee.Geometry",
-                        "optional": true
-                    },
-                    {
-                        "name": "scale",
-                        "description": "Resolution in meters per pixel. Defaults to 1000.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "crs",
-                        "description": "CRS to use for the exported image.",
-                        "type": "string|ee.String|ee.Projection",
-                        "optional": true
-                    },
-                    {
-                        "name": "crsTransform",
-                        "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
-                        "type": "ee.List|string|ee.String",
-                        "optional": true
-                    },
-                    {
-                        "name": "maxPixels",
-                        "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "autoExport",
-                        "description": "Use autoExport",
-                        "type": "boolean",
-                        "optional": true
-                    },
-                    {
-                        "name": "usePrefix",
-                        "description": "To NOT use an nameProperty but the following prefixwith the export index",
-                        "type": "string",
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "toAsset",
-                    "license": "MIT",
-                    "description": "Creates a set of tasks (one per image) to export an ImageCollection as multiple ee.Image raster to an Earth Engine ImageCollection asset.",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Export.ImageCollection.toAsset"
-            },
-            "toDrive": {
-                "inputs": [
-                    {
-                        "name": "imageCollection",
-                        "description": "The imageCollection to export.",
-                        "type": "ee.ImageCollection",
-                        "optional": false
-                    },
-                    {
-                        "name": "nameProperty",
-                        "description": "The property to use as the image name at export",
-                        "type": "string|ee.String",
-                        "defaultValue": "system:index",
-                        "optional": false
-                    },
-                    {
-                        "name": "description",
-                        "description": "A human-readable prefix name for the tasks.",
-                        "type": "string",
-                        "defaultValue": " ",
-                        "optional": false
-                    },
-                    {
-                        "name": "folder",
-                        "description": "The Google Drive Folder that the export will reside in. Note: (a) if the folder name exists at any level, the output is written to it, (b) if duplicate folder names exist, output is written to the most recently modified folder, (c) if the folder name does not exist, a new folder will be created at the root, and (d) folder names with separators (e.g. 'path/to/file') are interpreted as literal strings, not system paths. Defaults to Drive root.",
-                        "type": "string",
-                        "optional": true
-                    },
-                    {
-                        "name": "dimensions",
-                        "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
-                        "type": "number|string",
-                        "optional": true
-                    },
-                    {
-                        "name": "region",
-                        "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
-                        "type": "ee.Geometry",
-                        "optional": true
-                    },
-                    {
-                        "name": "scale",
-                        "description": "Resolution in meters per pixel. Defaults to 1000.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "crs",
-                        "description": "CRS to use for the exported image.",
-                        "type": "string|ee.String|ee.Projection",
-                        "optional": true
-                    },
-                    {
-                        "name": "crsTransform",
-                        "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
-                        "type": "ee.List|string|ee.String",
-                        "optional": true
-                    },
-                    {
-                        "name": "maxPixels",
-                        "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "shardSize",
-                        "description": "Size in pixels of the tiles in which this image will be computed. Defaults to 256.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "fileDimensions",
-                        "description": "The dimensions in pixels of each image file, if the image is too large to fit in a single file. May specify a single number to indicate a square shape, or an array of two dimensions to indicate (width,height). Note that the image will still be clipped to the overall image dimensions. Must be a multiple of shardSize.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "skipEmptyTiles",
-                        "description": "If true, skip writing empty (i.e. fully-masked) image tiles. Defaults to false.",
-                        "type": "boolean",
-                        "optional": true
-                    },
-                    {
-                        "name": "fileFormat",
-                        "description": "The string file format to which the image is exported. Currently only 'GeoTIFF' and 'TFRecord' are supported, defaults to 'GeoTIFF'.",
-                        "type": "string",
-                        "optional": true,
-                        "default": "GeoTIFF"
-                    },
-                    {
-                        "name": "formatOptions",
-                        "description": "A dictionary of string keys to format specific options.",
-                        "type": "object",
-                        "optional": true
-                    },
-                    {
-                        "name": "autoExport",
-                        "description": "Use autoExport",
-                        "type": "boolean",
-                        "optional": true
-                    },
-                    {
-                        "name": "usePrefix",
-                        "description": "To NOT use an nameProperty but the following prefixwith the export index",
-                        "type": "string",
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "toDrive",
-                    "license": "MIT",
-                    "description": "Creates a set of tasks (one per image) to export an ImageCollection to the Drive as multiple files",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Export.ImageCollection.toDrive"
-            },
-            "asImageToAsset": {
-                "inputs": [
-                    {
-                        "name": "imageCollection",
-                        "description": "The imageCollection to export as single ee.Image.",
-                        "type": "ee.ImageCollection",
-                        "optional": false
-                    },
-                    {
-                        "name": "assetId",
-                        "description": "The destination asset ID.",
-                        "type": "string|ee.String",
-                        "optional": false
-                    },
-                    {
-                        "name": "description",
-                        "description": "A human-readable name of the task. Defaults to \"myExportImageTask\"",
-                        "type": "string|ee.String",
-                        "defaultValue": "myExportImageTask",
-                        "optional": true
-                    },
-                    {
-                        "name": "pyramidingPolicy",
-                        "description": "The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to \"mean\". A special key, \".default\" may be used to change the default for all bands.",
-                        "type": "Object",
-                        "optional": true
-                    },
-                    {
-                        "name": "dimensions",
-                        "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
-                        "type": "number|string",
-                        "optional": true
-                    },
-                    {
-                        "name": "region",
-                        "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
-                        "type": "ee.Geometry",
-                        "optional": true
-                    },
-                    {
-                        "name": "scale",
-                        "description": "Resolution in meters per pixel. Defaults to 1000.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "crs",
-                        "description": "CRS to use for the exported image.",
-                        "type": "string|ee.String",
-                        "optional": true
-                    },
-                    {
-                        "name": "crsTransform",
-                        "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
-                        "type": "ee.List|string|ee.String",
-                        "optional": true
-                    },
-                    {
-                        "name": "maxPixels",
-                        "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
-                        "type": "number",
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "asImageToAsset",
-                    "license": "MIT",
-                    "description": "Creates a batch task to export ImageCollection as an Image raster to an Earth Engine asset. Tasks can be started from the Tasks tab. each image need to have the same bands.",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Export.ImageCollection.asImageToAsset"
-            }
-        },
-        "Image": {
-            "toAsset": {
-                "inputs": [
-                    {
-                        "name": "image",
-                        "description": "The image to export.",
-                        "type": "ee.Image",
-                        "optional": false
-                    },
-                    {
-                        "name": "description",
-                        "description": "A human-readable prefix name for the tasks.",
-                        "type": "string",
-                        "defaultValue": " ",
-                        "optional": false
-                    },
-                    {
-                        "name": "assetId",
-                        "description": "The destination asset ID.",
-                        "type": "string",
-                        "optional": true
-                    },
-                    {
-                        "name": "pyramidingPolicy",
-                        "description": "The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to \"mean\". A special key, \".default\" may be used to change the default for all bands.",
-                        "type": "object",
-                        "optional": true
-                    },
-                    {
-                        "name": "dimensions",
-                        "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
-                        "type": "number|string",
-                        "optional": true
-                    },
-                    {
-                        "name": "region",
-                        "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
-                        "type": "ee.Geometry",
-                        "optional": true
-                    },
-                    {
-                        "name": "scale",
-                        "description": "Resolution in meters per pixel. Defaults to 1000.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "crs",
-                        "description": "CRS to use for the exported image.",
-                        "type": "string|ee.String|ee.Projection",
-                        "optional": true
-                    },
-                    {
-                        "name": "crsTransform",
-                        "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
-                        "type": "ee.List|string|ee.String",
-                        "optional": true
-                    },
-                    {
-                        "name": "maxPixels",
-                        "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "shardSize",
-                        "description": "Size in pixels of the tiles in which this image will be computed. Defaults to 256.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "autoExport",
-                        "description": "Use autoExport",
-                        "type": "boolean",
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "toAsset",
-                    "license": "MIT",
-                    "description": "Allow automatic asset image export",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Export.Image.toAsset"
-            },
-            "toDrive": {
-                "inputs": [
-                    {
-                        "name": "image",
-                        "description": "The image to export.",
-                        "type": "ee.Image",
-                        "optional": false
-                    },
-                    {
-                        "name": "description",
-                        "description": "A human-readable prefix name for the tasks.",
-                        "type": "string",
-                        "defaultValue": " ",
-                        "optional": false
-                    },
-                    {
-                        "name": "folder",
-                        "description": "The Google Drive Folder that the export will reside in. Note: (a) if the folder name exists at any level, the output is written to it, (b) if duplicate folder names exist, output is written to the most recently modified folder, (c) if the folder name does not exist, a new folder will be created at the root, and (d) folder names with separators (e.g. 'path/to/file') are interpreted as literal strings, not system paths. Defaults to Drive root.",
-                        "type": "string",
-                        "optional": true
-                    },
-                    {
-                        "name": "fileNamePrefix",
-                        "description": "The filename prefix. May contain letters, numbers, -, _ (no spaces). Defaults to the description.",
-                        "type": "string",
-                        "optional": true
-                    },
-                    {
-                        "name": "dimensions",
-                        "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
-                        "type": "number|string",
-                        "optional": true
-                    },
-                    {
-                        "name": "region",
-                        "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
-                        "type": "ee.Geometry",
-                        "optional": true
-                    },
-                    {
-                        "name": "scale",
-                        "description": "Resolution in meters per pixel. Defaults to 1000.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "crs",
-                        "description": "CRS to use for the exported image.",
-                        "type": "string|ee.String|ee.Projection",
-                        "optional": true
-                    },
-                    {
-                        "name": "crsTransform",
-                        "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
-                        "type": "ee.List|string|ee.String",
-                        "optional": true
-                    },
-                    {
-                        "name": "maxPixels",
-                        "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "shardSize",
-                        "description": "Size in pixels of the tiles in which this image will be computed. Defaults to 256.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "fileDimensions",
-                        "description": "The dimensions in pixels of each image file, if the image is too large to fit in a single file. May specify a single number to indicate a square shape, or an array of two dimensions to indicate (width,height). Note that the image will still be clipped to the overall image dimensions. Must be a multiple of shardSize.",
-                        "type": "number",
-                        "optional": true
-                    },
-                    {
-                        "name": "skipEmptyTiles",
-                        "description": "If true, skip writing empty (i.e. fully-masked) image tiles. Defaults to false.",
-                        "type": "boolean",
-                        "optional": true
-                    },
-                    {
-                        "name": "fileFormat",
-                        "description": "The string file format to which the image is exported. Currently only 'GeoTIFF' and 'TFRecord' are supported, defaults to 'GeoTIFF'.",
-                        "type": "string",
-                        "optional": true,
-                        "default": "GeoTIFF"
-                    },
-                    {
-                        "name": "formatOptions",
-                        "description": "A dictionary of string keys to format specific options.",
-                        "type": "object",
-                        "optional": true
-                    },
-                    {
-                        "name": "autoExport",
-                        "description": "Use autoExport",
-                        "type": "boolean",
-                        "optional": true
-                    }
-                ],
-                "reference": {
-                    "name": "toDrive",
-                    "license": "MIT",
-                    "description": "Allow automatic image export to Google Drive",
-                    "contributors": [
-                        "Mathieu Gravey"
-                    ]
-                },
-                "fullPath": ".Export.Image.toDrive"
-            }
-        },
-        "loadIfExistElseExport": {
-            "inputs": [
-                {
-                    "name": "param",
-                    "description": "Parameters of Export.*.toAsset()",
-                    "type": "object",
-                    "optional": false
-                }
-            ],
-            "reference": {
-                "name": "loadIfExistElseExport",
-                "license": "MIT",
-                "description": "Same as Export.*.toAsset, but do not export and load if the asset already exists, else export using the same parameters as Export.*.toAsset(...).",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Export.loadIfExistElseExport"
+      },
+      "create": {
+        "fullPath": ".Export.ImageCollection.create",
+        "inputs": [
+          {
+            "description": "Path to teh collection to create",
+            "name": "path",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "defaultValue": true,
+            "description": "Try to create the collection but if the colelction exist it dosen't fail.",
+            "name": "noError",
+            "optional": false,
+            "type": "boolean"
+          }
+        ],
+        "reference": {
+          "description": "Create an ImageCollection.",
+          "license": "MIT",
+          "name": "create"
         }
-    },
-    "Map": {
-        "mapshot": {
-            "inputs": [
-                {
-                    "name": "Map",
-                    "description": "The Map to mapshot",
-                    "type": "object",
-                    "optional": true
-                },
-                {
-                    "name": "scalingFactor",
-                    "description": "A factor to scale resolution compared to the displayed",
-                    "type": "number",
-                    "optional": true
-                },
-                {
-                    "name": "mode",
-                    "description": "Select the output mode (widget, URL, ExportDrive, ee.Image )",
-                    "type": "string",
-                    "optional": true
-                },
-                {
-                    "name": "geometry",
-                    "description": "Geometry of export, default same as Map",
-                    "type": "ee.Geometry",
-                    "optional": true
-                },
-                {
-                    "name": "name",
-                    "description": "Name used in ExportDrive mode",
-                    "type": "string",
-                    "optional": true
-                },
-                {
-                    "name": "northSymbol",
-                    "description": "Add a North symbol (e.g., \"arrow-top-right\")",
-                    "type": "string",
-                    "optional": true
-                },
-                {
-                    "name": "displayScale",
-                    "description": "Add a scale in metric system (e.g., \"top-left\", \"bottom-center-reverseColor\", don't use the same as the arrow",
-                    "type": "string",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "object|ee.Image|string",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "mapshot",
-                "license": "MIT",
-                "description": "To take a mapshot of a given ui.Map",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Map.mapshot"
-        },
-        "scaleWidget": {
-            "inputs": [
-                {
-                    "name": "Map",
-                    "description": "The reference Map",
-                    "type": "object",
-                    "optional": true
-                },
-                {
-                    "name": "size",
-                    "description": "The length of the map scale",
-                    "type": "integer",
-                    "defaultValue": 3,
-                    "optional": false
-                },
-                {
-                    "name": "color1",
-                    "description": "The first color",
-                    "type": "string",
-                    "defaultValue": "black",
-                    "optional": false
-                },
-                {
-                    "name": "color2",
-                    "description": "The second color",
-                    "type": "string",
-                    "defaultValue": "white",
-                    "optional": false
-                },
-                {
-                    "name": "scale",
-                    "description": "The height of the map scale",
-                    "type": "integer",
-                    "defaultValue": 11,
-                    "optional": false
-                },
-                {
-                    "name": "position",
-                    "description": "The widget position",
-                    "type": "string",
-                    "defaultValue": "bottom-right",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "scaleWidget",
-                "license": "MIT",
-                "description": "Genrate a widget with the scale of the Map",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Map.scaleWidget"
-        },
-        "scaleLayer": {
-            "inputs": [
-                {
-                    "name": "mapScale",
-                    "description": "The scale of the Map, e.g.,Map.getScale()",
-                    "type": "number|ee.Number",
-                    "optional": false
-                },
-                {
-                    "name": "point",
-                    "description": "The position where to add scale",
-                    "type": "ee.Geometry",
-                    "optional": false
-                },
-                {
-                    "name": "size",
-                    "description": "The length of the map scale",
-                    "type": "integer",
-                    "defaultValue": 3,
-                    "optional": false
-                },
-                {
-                    "name": "color1",
-                    "description": "The first color",
-                    "type": "string",
-                    "defaultValue": "black",
-                    "optional": false
-                },
-                {
-                    "name": "color2",
-                    "description": "The second color",
-                    "type": "string",
-                    "defaultValue": "white",
-                    "optional": false
-                },
-                {
-                    "name": "scale",
-                    "description": "The height of the map scale",
-                    "type": "integer",
-                    "defaultValue": 15,
-                    "optional": false
-                },
-                {
-                    "name": "direction",
-                    "description": "The position regarding the point (left, center, right)",
-                    "type": "string",
-                    "defaultValue": "left",
-                    "optional": false
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "scaleLayer",
-                "license": "MIT",
-                "description": "Genrate a layer with the scale of the Map",
-                "experimental": true,
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Map.scaleLayer"
-        },
-        "symbol": {
-            "inputs": [
-                {
-                    "name": "symbol",
-                    "description": "Symbol type: arrow | compass",
-                    "type": "string",
-                    "optional": false
-                },
-                {
-                    "name": "mode",
-                    "description": "As a \"widget\" or \"image\"",
-                    "type": "string",
-                    "defaultValue": "widget",
-                    "optional": false
-                },
-                {
-                    "name": "scale",
-                    "description": "Size factor",
-                    "type": "number",
-                    "defaultValue": 1,
-                    "optional": false
-                },
-                {
-                    "name": "colorFont",
-                    "description": "Color of the font",
-                    "type": "string",
-                    "defaultValue": "black",
-                    "optional": false
-                },
-                {
-                    "name": "colorSymbol1",
-                    "description": "Color of the symbol",
-                    "type": "string",
-                    "defaultValue": "black",
-                    "optional": false
-                },
-                {
-                    "name": "colorSymbol2",
-                    "description": "Second color of the symbol",
-                    "type": "string",
-                    "defaultValue": "white",
-                    "optional": false
-                },
-                {
-                    "name": "widgetScale",
-                    "description": "Size if the widget (1.00= 100 pixels height)",
-                    "type": "number",
-                    "defaultValue": 1,
-                    "optional": false
-                },
-                {
-                    "name": "point",
-                    "description": "Center of the symbole, ignored in widget mode",
-                    "type": "ee.Geometry",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "ee.Image|object",
-                    "optional": false
-                }
-            ],
-            "reference": {
-                "name": "symbol",
-                "license": "MIT",
-                "description": "Generate symbol to put on a map, like compass and arrows",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Map.symbol"
+      },
+      "toAsset": {
+        "fullPath": ".Export.ImageCollection.toAsset",
+        "inputs": [
+          {
+            "description": "The imageCollection to export.",
+            "name": "imageCollection",
+            "optional": false,
+            "type": "ee.ImageCollection"
+          },
+          {
+            "defaultValue": "system:index",
+            "description": "The property to use as the image name at export",
+            "name": "nameProperty",
+            "optional": false,
+            "type": "string|ee.String"
+          },
+          {
+            "defaultValue": " ",
+            "description": "A human-readable prefix name for the tasks.",
+            "name": "description",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "description": "The destination asset ID of teh collection.",
+            "name": "assetId",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "description": "The pyramiding policy to apply to each band in the image, keyed by band name. Values must be one of: mean, sample, min, max, or mode. Defaults to \"mean\". A special key, \".default\" may be used to change the default for all bands.",
+            "name": "pyramidingPolicy",
+            "optional": true,
+            "type": "Object"
+          },
+          {
+            "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
+            "name": "dimensions",
+            "optional": true,
+            "type": "number|string"
+          },
+          {
+            "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
+            "name": "region",
+            "optional": true,
+            "type": "ee.Geometry"
+          },
+          {
+            "description": "Resolution in meters per pixel. Defaults to 1000.",
+            "name": "scale",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "CRS to use for the exported image.",
+            "name": "crs",
+            "optional": true,
+            "type": "string|ee.String|ee.Projection"
+          },
+          {
+            "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
+            "name": "crsTransform",
+            "optional": true,
+            "type": "ee.List|string|ee.String"
+          },
+          {
+            "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
+            "name": "maxPixels",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "Use autoExport",
+            "name": "autoExport",
+            "optional": true,
+            "type": "boolean"
+          },
+          {
+            "description": "To NOT use an nameProperty but the following prefixwith the export index",
+            "name": "usePrefix",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Creates a set of tasks (one per image) to export an ImageCollection as multiple ee.Image raster to an Earth Engine ImageCollection asset.",
+          "license": "MIT",
+          "name": "toAsset"
         }
+      },
+      "toDrive": {
+        "fullPath": ".Export.ImageCollection.toDrive",
+        "inputs": [
+          {
+            "description": "The imageCollection to export.",
+            "name": "imageCollection",
+            "optional": false,
+            "type": "ee.ImageCollection"
+          },
+          {
+            "defaultValue": "system:index",
+            "description": "The property to use as the image name at export",
+            "name": "nameProperty",
+            "optional": false,
+            "type": "string|ee.String"
+          },
+          {
+            "defaultValue": " ",
+            "description": "A human-readable prefix name for the tasks.",
+            "name": "description",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "description": "The Google Drive Folder that the export will reside in. Note: (a) if the folder name exists at any level, the output is written to it, (b) if duplicate folder names exist, output is written to the most recently modified folder, (c) if the folder name does not exist, a new folder will be created at the root, and (d) folder names with separators (e.g. 'path/to/file') are interpreted as literal strings, not system paths. Defaults to Drive root.",
+            "name": "folder",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "description": "The dimensions to use for the exported image. Takes either a single positive integer as the maximum dimension or \"WIDTHxHEIGHT\" where WIDTH and HEIGHT are each positive integers.",
+            "name": "dimensions",
+            "optional": true,
+            "type": "number|string"
+          },
+          {
+            "description": "A LinearRing, Polygon, or coordinates representing region to export. These may be specified as the Geometry objects or coordinates serialized as a string. If not specified, the region defaults to the viewport at the time of invocation.",
+            "name": "region",
+            "optional": true,
+            "type": "ee.Geometry"
+          },
+          {
+            "description": "Resolution in meters per pixel. Defaults to 1000.",
+            "name": "scale",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "CRS to use for the exported image.",
+            "name": "crs",
+            "optional": true,
+            "type": "string|ee.String|ee.Projection"
+          },
+          {
+            "description": "Affine transform to use for the exported image. Requires \"crs\" to be defined.",
+            "name": "crsTransform",
+            "optional": true,
+            "type": "ee.List|string|ee.String"
+          },
+          {
+            "description": "Restrict the number of pixels in the export. By default, you will see an error if the export exceeds 1e8 pixels. Setting this value explicitly allows one to raise or lower this limit.",
+            "name": "maxPixels",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "Size in pixels of the tiles in which this image will be computed. Defaults to 256.",
+            "name": "shardSize",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "The dimensions in pixels of each image file, if the image is too large to fit in a single file. May specify a single number to indicate a square shape, or an array of two dimensions to indicate (width,height). Note that the image will still be clipped to the overall image dimensions. Must be a multiple of shardSize.",
+            "name": "fileDimensions",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "description": "If true, skip writing empty (i.e. fully-masked) image tiles. Defaults to false.",
+            "name": "skipEmptyTiles",
+            "optional": true,
+            "type": "boolean"
+          },
+          {
+            "default": "GeoTIFF",
+            "description": "The string file format to which the image is exported. Currently only 'GeoTIFF' and 'TFRecord' are supported, defaults to 'GeoTIFF'.",
+            "name": "fileFormat",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "description": "A dictionary of string keys to format specific options.",
+            "name": "formatOptions",
+            "optional": true,
+            "type": "object"
+          },
+          {
+            "description": "Use autoExport",
+            "name": "autoExport",
+            "optional": true,
+            "type": "boolean"
+          },
+          {
+            "description": "To NOT use an nameProperty but the following prefixwith the export index",
+            "name": "usePrefix",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "reference": {
+          "contributors": [
+            "Mathieu Gravey"
+          ],
+          "description": "Creates a set of tasks (one per image) to export an ImageCollection to the Drive as multiple files",
+          "license": "MIT",
+          "name": "toDrive"
+        }
+      }
     },
-    "Python": {
-        "require": {
-            "inputs": [
-                {
-                    "name": "path",
-                    "description": "This is the Earth Engine path to the file that contains the Python function.",
-                    "type": "string",
-                    "optional": false
-                },
-                {
-                    "name": "pkgs",
-                    "description": "Containing the names of packages that need to be installed beforeloading the file.",
-                    "type": "object",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "object",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "require",
-                "license": "LGPL-3.0-or-later",
-                "description": "This function is designed to load and utilize Python functions within the JavaScript environment of the Earth Engine (EE) Code Editor."
-            },
-            "fullPath": ".Python.require"
+    "loadIfExistElseExport": {
+      "fullPath": ".Export.loadIfExistElseExport",
+      "inputs": [
+        {
+          "description": "Parameters of Export.*.toAsset()",
+          "name": "param",
+          "optional": false,
+          "type": "object"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Same as Export.*.toAsset, but do not export and load if the asset already exists, else export using the same parameters as Export.*.toAsset(...).",
+        "license": "MIT",
+        "name": "loadIfExistElseExport"
+      }
+    }
+  },
+  "Feature": {
+    "asLabel": {
+      "fullPath": ".Feature.asLabel",
+      "inputs": [
+        {
+          "description": "The text of the geometry",
+          "name": "textProperty",
+          "optional": false,
+          "type": "string|ee.String"
         },
-        "run": {
-            "inputs": [
-                {
-                    "name": "code",
-                    "description": "The Python code you wish to run.",
-                    "type": "string",
-                    "optional": false
-                },
-                {
-                    "name": "variableDictionary",
-                    "description": " JS to Python mapped variables, enabling you to pass variables into the Python context. Essentially, it's a dictionary of {pythonVariableName: theValue} pairs.",
-                    "type": "object",
-                    "optional": true
-                },
-                {
-                    "name": "pkgs",
-                    "description": "Containing the names of packages that need to be installed before executing the code.",
-                    "type": "object",
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "run",
-                "license": "LGPL-3.0-or-later",
-                "description": "This function enables the execution of Python code directly from the JavaScript environment within the Earth Engine (EE) Code Editor"
-            },
-            "fullPath": ".Python.run"
+        {
+          "defaultValue": "projects/openearthengine/assets/Fonts/Helvetica",
+          "description": "The font to use",
+          "name": "font",
+          "optional": false,
+          "type": "string|ee.String|ee.FeatureCollection"
+        },
+        {
+          "defaultValue": 1,
+          "description": "The font size",
+          "name": "fontSize",
+          "optional": false,
+          "type": "integer|ee.Number"
+        },
+        {
+          "defaultValue": "centter-center",
+          "description": "Set how to aligne the text.  ('top-right', 'top-center', 'top-left', 'bottom-right', ...)",
+          "name": "position",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "defaultValue": 0,
+          "description": "Text angle",
+          "name": "rotation",
+          "optional": false,
+          "type": "integer|ee.Number"
+        },
+        {
+          "defaultValue": [
+            0,
+            0
+          ],
+          "description": "Text shift before rotation",
+          "name": "shiftB",
+          "optional": false,
+          "type": "ee.List|object"
+        },
+        {
+          "description": "Property containing the font to use",
+          "name": "fontProperty",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "Property containing  the font size",
+          "name": "fontSizeProperty",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "Property containing the text alignement. ('top-right', 'top-center', 'top-left', 'bottom-right', ...)",
+          "name": "positionProperty",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "Property containing the text angle",
+          "name": "rotationProperty",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "Property containing the shift before rotation",
+          "name": "shiftBProperty",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "function"
         }
-    },
-    "Element": {
-        "addTimeProperties": {
-            "inputs": [
-                {
-                    "name": "sinceEpoch",
-                    "description": "define each property locally or the absolute cumulated since epoch (01.01.1970)",
-                    "type": "boolean",
-                    "defaultValue": false,
-                    "optional": false
-                },
-                {
-                    "name": "timeVariable",
-                    "description": "The name of the variable to use. ‘start’, ‘end’, or ‘both’ are using the system time any other name can be used too.",
-                    "type": "string|object",
-                    "defaultValue": "start",
-                    "optional": false
-                },
-                {
-                    "name": "timeZone",
-                    "description": "The time zone.",
-                    "type": "string",
-                    "defaultValue": "UTC",
-                    "optional": false
-                },
-                {
-                    "name": "image",
-                    "description": "The image on which to add the time properties.",
-                    "type": "ee.Image",
-                    "optional": true
-                },
-                {
-                    "name": "feature",
-                    "description": "The feature on which to add the time properties.",
-                    "type": "ee.Feature",
-                    "optional": true
-                },
-                {
-                    "name": "collection",
-                    "description": "The collection on which to add the time properties",
-                    "type": "ee.Collection",
-                    "optional": true
-                },
-                {
-                    "name": "Return",
-                    "description": "Return",
-                    "type": "function|ee.Image|ee.Feature|ee.Collection",
-                    "defaultValue": null,
-                    "optional": true
-                }
-            ],
-            "reference": {
-                "name": "addTimeProperties",
-                "license": "MIT",
-                "description": "Simply add some time metric (day, month, year ...) derived from system:time_start",
-                "contributors": [
-                    "Mathieu Gravey"
-                ]
-            },
-            "fullPath": ".Element.addTimeProperties"
+      ],
+      "reference": {
+        "description": "Generate a function that transforms a feature in an annotation /label Feature",
+        "license": "MIT",
+        "name": "asLabel"
+      }
+    }
+  },
+  "FeatureCollection": {
+    "fromList": {
+      "fullPath": ".FeatureCollection.fromList",
+      "inputs": [
+        {
+          "description": "The list",
+          "name": "list",
+          "optional": false,
+          "type": "ee.List"
+        },
+        {
+          "description": "The property name. If empty string then it assumes a list of the dictionary.",
+          "name": "propertyName",
+          "optional": false,
+          "type": "ee.String|string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.FeatureCollection"
         }
+      ],
+      "reference": {
+        "description": "Convert a List into a FeatureCollection",
+        "license": "MIT",
+        "name": "fromList"
+      }
+    }
+  },
+  "Filter": {
+    "asymmetricMaxDifference": {
+      "fullPath": ".Filter.asymmetricMaxDifference",
+      "inputs": [
+        {
+          "description": "The maximum difference for which the filter will return true.",
+          "name": "difference",
+          "optional": false,
+          "type": "number|ee.Number"
+        },
+        {
+          "defaultValue": null,
+          "description": "A selector for the left operand. Should not be specified if leftValue is specified.",
+          "name": "leftField",
+          "optional": false,
+          "type": "ee.String|string|null"
+        },
+        {
+          "defaultValue": null,
+          "description": "The value of the right operand. Should not be specified if rightField is specified.",
+          "name": "rightValue",
+          "optional": false,
+          "type": "ee.String|string|null"
+        },
+        {
+          "defaultValue": null,
+          "description": "A selector for the right operand. Should not be specified if rightValue is specified.",
+          "name": "rightField",
+          "optional": false,
+          "type": "ee.String|string|null"
+        },
+        {
+          "defaultValue": null,
+          "description": "The value of the left operand. Should not be specified if leftField is specified.",
+          "name": "leftValue",
+          "optional": false,
+          "type": "ee.String|string|null"
+        },
+        {
+          "defaultValue": "gt",
+          "description": "The type of asymmetry. ('gt','lt','gte','lte','none')",
+          "name": "asymmetry",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Filter"
+        }
+      ],
+      "reference": {
+        "description": "Create an asymetric max difference filter",
+        "license": "MIT",
+        "name": "asymmetricMaxDifference"
+      }
+    }
+  },
+  "Geometry": {
+    "fromText": {
+      "fullPath": ".Geometry.fromText",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "The text of the geometry",
+          "name": "text",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "defaultValue": "uprojects/openearthengine/assets/Fonts/Helvetica",
+          "description": "The font to use",
+          "name": "font",
+          "optional": false,
+          "type": "string|ee.String|ee.FeatureCollection"
+        },
+        {
+          "defaultValue": 1,
+          "description": "The font size",
+          "name": "fontSize",
+          "optional": false,
+          "type": "integer|ee.Number"
+        },
+        {
+          "defaultValue": "centter-center",
+          "description": "Set how to aligne the text.  ('top-right', 'top-center', 'top-left', 'bottom-right', ...)",
+          "name": "position",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "defaultValue": 0,
+          "description": "Text angle",
+          "name": "rotation",
+          "optional": false,
+          "type": "integer|ee.Number"
+        },
+        {
+          "defaultValue": [
+            0,
+            0
+          ],
+          "description": "Text shift before rotation",
+          "name": "shiftB",
+          "optional": false,
+          "type": "ee.List|object"
+        },
+        {
+          "defaultValue": [
+            0,
+            0
+          ],
+          "description": "Text shift after rotation",
+          "name": "shiftA",
+          "optional": false,
+          "type": "ee.List|object"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Geometry.MultiPolygon"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "This function create a polygon with some specific text.",
+        "license": "MIT",
+        "name": "fromText"
+      }
     },
-    "timeSinceEpoch": 1782656755266
+    "geometryWorldwide": {
+      "fullPath": ".Geometry.geometryWorldwide",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "Geometry.BBox"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit"
+        ],
+        "description": "Return a geometry of the all world ⚠️️ Warning : the display may not work but the calculation is still correct",
+        "license": "MIT",
+        "name": "geometryWorldwide"
+      }
+    }
+  },
+  "Image": {
+    "arrayDTW": {
+      "fullPath": ".Image.arrayDTW",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "image to compare",
+          "name": "A",
+          "optional": false,
+          "type": "ee.Image"
+        },
+        {
+          "defaultValue": null,
+          "description": "image to compare",
+          "name": "B",
+          "optional": false,
+          "type": "ee.Image"
+        },
+        {
+          "defaultValue": 100,
+          "description": "maximum between both images dimensions",
+          "name": "iteration",
+          "optional": true,
+          "type": "ee.Number|number"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit",
+          "Mathieu Gravey"
+        ],
+        "description": "Return the DTW (dynamic time warping) between two images for each pixel",
+        "license": "LGPL-3.0-or-later",
+        "name": "arrayDTW"
+      }
+    },
+    "arrayMatrixUnit": {
+      "fullPath": ".Image.arrayMatrixUnit",
+      "inputs": [
+        {
+          "description": "number of rows",
+          "name": "N",
+          "optional": false,
+          "type": "ee.Image"
+        },
+        {
+          "description": "number of columns",
+          "name": "M",
+          "optional": false,
+          "type": "ee.Image"
+        },
+        {
+          "description": "row index (0 indexed)",
+          "name": "I",
+          "optional": false,
+          "type": "ee.Image"
+        },
+        {
+          "description": "column index (0 indexed)",
+          "name": "J",
+          "optional": false,
+          "type": "ee.Image"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit",
+          "Mathieu Gravey"
+        ],
+        "description": "This function returns an ee.Image with for each pixel a (n,m) matrix of 0 with a single 1 in the position (i,j)",
+        "license": "MIT",
+        "name": "arrayMatrixUnit"
+      }
+    },
+    "inverseDistanceInterpolation": {
+      "fullPath": ".Image.inverseDistanceInterpolation",
+      "inputs": [
+        {
+          "defaultValue": 10,
+          "description": "The radius of the windows used to get neighbors.",
+          "name": "radius",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": 2,
+          "description": "The power of the inverse distance",
+          "name": "power",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "defaultValue": true,
+          "description": "Use traditional neighborhood reduction or convolution",
+          "name": "useConvolution",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "description": "The image on which to run the computation",
+          "name": "image",
+          "optional": true,
+          "type": "ee.Image"
+        },
+        {
+          "description": "The image collection on which to run the computation",
+          "name": "imageCollection",
+          "optional": true,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "function|ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Compute a gap filling interpolation using inverse distance weighting. It returns a function, or apply on an image if \"image\" is informed and return the result of the computation.",
+        "license": "MIT",
+        "name": "InverseDistanceInterpolation"
+      }
+    },
+    "kriging": {
+      "fullPath": ".Image.kriging",
+      "inputs": [
+        {
+          "description": "The covariance function,fun(ee.Array)",
+          "name": "covFun",
+          "optional": false,
+          "type": "function"
+        },
+        {
+          "defaultValue": 10,
+          "description": "The radius of the windows used to get neighbors.",
+          "name": "radius",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": true,
+          "description": "Do not compute on informed locations. To set to false in presence of a kernel with a 0 in the center",
+          "name": "skipInfomed",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "description": "Neighbors with weight equal to 0 are ignored, the size needs to be compatible with the radius.",
+          "name": "kernel",
+          "optional": true,
+          "type": "ee.Kernel|ee.Array"
+        },
+        {
+          "description": "The image on which to run the computation.",
+          "name": "image",
+          "optional": true,
+          "type": "ee.Image"
+        },
+        {
+          "description": "The image collection on which to run the computation",
+          "name": "imageCollection",
+          "optional": true,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "function|ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Compute a gap filling interpolation using kriging. It returns a function, or apply on an image if \"image\" is informed and return the result of the computation.",
+        "license": "LGPL-3.0-or-later",
+        "name": "kriging"
+      }
+    },
+    "propertyAsBand": {
+      "fullPath": ".Image.propertyAsBand",
+      "inputs": [
+        {
+          "description": "image to add band of properties",
+          "name": "image",
+          "optional": false,
+          "type": "ee.Image"
+        },
+        {
+          "description": "list of properties to interpret as bands",
+          "name": "properties",
+          "optional": false,
+          "type": "object"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit",
+          "Mathieu Gravey"
+        ],
+        "description": "Create new bands to an image from properties of this image.",
+        "license": "LGPL-3.0-or-later",
+        "name": "propertyAsBand"
+      }
+    },
+    "semivariogram": {
+      "fullPath": ".Image.semivariogram",
+      "inputs": [
+        {
+          "description": "Single band image or imageCollection on which to run the computation.",
+          "name": "input",
+          "optional": false,
+          "type": "ee.Image|ee.ImageCollection"
+        },
+        {
+          "description": "The region on which to compute the variogram ",
+          "name": "region",
+          "optional": false,
+          "type": "ee.Geometry"
+        },
+        {
+          "defaultValue": 10,
+          "description": "The radius of the windows used to get neighbors.",
+          "name": "radius",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.FeatureCollection"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Compute the semivariogram",
+        "license": "LGPL-3.0-or-later",
+        "name": "semivariogram"
+      }
+    }
+  },
+  "ImageCollection": {
+    "OtsuThreshold": {
+      "fullPath": ".ImageCollection.OtsuThreshold",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "The imageCollection",
+          "name": "imageCollection",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": 0,
+          "description": "The bands for thresholding",
+          "name": "selectBand",
+          "optional": false,
+          "type": "string|integer"
+        },
+        {
+          "defaultValue": "sequence",
+          "description": "Select the mdoe between to compute potential values (\"sequence|percentile|explicite\"",
+          "name": "mode",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": 100,
+          "description": "To use if the mode is sequence or percentile, to set the number of thresholds",
+          "name": "nbThreshold",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "description": "To use if the mode is explicite, an image collection of threshold",
+          "name": "thresholdsCollection",
+          "optional": true,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "description": "To get the imageCollection of the score and threshold",
+          "name": "getCoefCollection",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image|ee.ImageCollection"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Compute the Otsu's threshold along a collection",
+        "license": "MIT",
+        "name": "OtsuThreshold"
+      }
+    },
+    "SavatskyGolayFilter": {
+      "fullPath": ".ImageCollection.SavatskyGolayFilter",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "The image collection on which to perform the filtering",
+          "name": "collection",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "The moving windows filter",
+          "name": "filter",
+          "optional": false,
+          "type": "ee.Filter"
+        },
+        {
+          "defaultValue": null,
+          "description": "A lambda function that specifies how to compute distance between two images that return an ee.Image (or an ee.Number to add); function(ee.Image(infromedImage),ee.Image(estimationImage))",
+          "name": "distanceFunction",
+          "optional": false,
+          "type": "function"
+        },
+        {
+          "defaultValue": 3,
+          "description": "Polynomial degree, odd number >2",
+          "name": "degree",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": [
+            ".*"
+          ],
+          "description": "Band selectors, by default all of them",
+          "name": "bandOfInterest",
+          "optional": false,
+          "type": "ee.List|object"
+        },
+        {
+          "defaultValue": null,
+          "description": "Specify the collection where to do the estimations (by default use the main collection)",
+          "name": "EstimationCollection",
+          "optional": true,
+          "type": "ee.Collection"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.ImageCollection"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Pass a Savatsky-Golay filter along the image collection",
+        "license": "MIT",
+        "name": "SavatskyGolayTimeFilter"
+      }
+    },
+    "enhancingCollection": {
+      "fullPath": ".ImageCollection.enhancingCollection",
+      "inputs": [
+        {
+          "description": "The collection to enhance",
+          "name": "collection",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "description": "The collection to use to enhance",
+          "name": "enhancingCollection",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": "system:index",
+          "description": "The property to use to do the matching",
+          "name": "matchingProperty",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "description": "A custom function to merge the two images function(im1,im2) (default: addBands).",
+          "name": "customFunction",
+          "optional": true,
+          "type": "function"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.ImageCollection"
+        }
+      ],
+      "reference": {
+        "description": "An algorithm that enhances a collection using another one. Merging image one to one.",
+        "license": "MIT",
+        "name": "enhancingCollection"
+      }
+    },
+    "fromSingleImage": {
+      "fullPath": ".ImageCollection.fromSingleImage",
+      "inputs": [
+        {
+          "description": "The assetID",
+          "name": "args",
+          "optional": false,
+          "type": "ee.Image|string|ee.String"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.ImageCollection"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Load an image as collection.",
+        "license": "MIT",
+        "name": "example"
+      }
+    },
+    "medoid": {
+      "fullPath": ".ImageCollection.medoid",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "The collection which to apply the reduction",
+          "name": "imageCollection",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": ".*",
+          "description": "A band selector to select which band to use in the metric",
+          "name": "bandSelector",
+          "optional": false,
+          "type": "string|ee.String|ee.List|object"
+        },
+        {
+          "defaultValue": "euclidean",
+          "description": "One of the distance metric: absolute (L1, much slower), euclidean (L2, default), median (something used in https://www.doi.org/10.3390/rs10050691 🤷) ",
+          "name": "method",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "This compute the medoid value of a collection",
+        "license": "LGPL-3.0-or-later",
+        "name": "medoid"
+      }
+    },
+    "movingWindow": {
+      "fullPath": ".ImageCollection.movingWindow",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "The image collection on which to perform the moving windows",
+          "name": "collection",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "The moving windows filter",
+          "name": "filter",
+          "optional": false,
+          "type": "ee.Filter"
+        },
+        {
+          "defaultValue": "ee.Reducer.mean()",
+          "description": "The reducer",
+          "name": "reducer",
+          "optional": false,
+          "type": "ee.Reducer|function"
+        },
+        {
+          "defaultValue": true,
+          "description": "Should the properties be added",
+          "name": "copyProperties",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "defaultValue": null,
+          "description": "Specify the collection where to do the estimations (by default use the main collection)",
+          "name": "estimationCollection",
+          "optional": true,
+          "type": "ee.Collection"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.ImageCollection"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "MovingWindows",
+        "license": "MIT",
+        "name": "movingWindows"
+      }
+    },
+    "toArrayPerBandWithMask": {
+      "fullPath": ".ImageCollection.toArrayPerBandWithMask",
+      "inputs": [
+        {
+          "description": "ImageCollection containing the images to concatenate",
+          "name": "imCol",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "ee.Image"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit",
+          "Mathieu Gravey"
+        ],
+        "description": "Concatenates multiple images into a single array image without masking the result if some inputs are masked",
+        "license": "LGPL-3.0-or-later",
+        "name": "toArrayPerBandWithMask"
+      }
+    }
+  },
+  "Map": {
+    "mapshot": {
+      "fullPath": ".Map.mapshot",
+      "inputs": [
+        {
+          "description": "The Map to mapshot",
+          "name": "Map",
+          "optional": true,
+          "type": "object"
+        },
+        {
+          "description": "A factor to scale resolution compared to the displayed",
+          "name": "scalingFactor",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "description": "Select the output mode (widget, URL, ExportDrive, ee.Image )",
+          "name": "mode",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "description": "Geometry of export, default same as Map",
+          "name": "geometry",
+          "optional": true,
+          "type": "ee.Geometry"
+        },
+        {
+          "description": "Name used in ExportDrive mode",
+          "name": "name",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "description": "Add a North symbol (e.g., \"arrow-top-right\")",
+          "name": "northSymbol",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "description": "Add a scale in metric system (e.g., \"top-left\", \"bottom-center-reverseColor\", don't use the same as the arrow",
+          "name": "displayScale",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "object|ee.Image|string"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "To take a mapshot of a given ui.Map",
+        "license": "MIT",
+        "name": "mapshot"
+      }
+    },
+    "scaleLayer": {
+      "fullPath": ".Map.scaleLayer",
+      "inputs": [
+        {
+          "description": "The scale of the Map, e.g.,Map.getScale()",
+          "name": "mapScale",
+          "optional": false,
+          "type": "number|ee.Number"
+        },
+        {
+          "description": "The position where to add scale",
+          "name": "point",
+          "optional": false,
+          "type": "ee.Geometry"
+        },
+        {
+          "defaultValue": 3,
+          "description": "The length of the map scale",
+          "name": "size",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": "black",
+          "description": "The first color",
+          "name": "color1",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": "white",
+          "description": "The second color",
+          "name": "color2",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": 15,
+          "description": "The height of the map scale",
+          "name": "scale",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": "left",
+          "description": "The position regarding the point (left, center, right)",
+          "name": "direction",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "object"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Genrate a layer with the scale of the Map",
+        "experimental": true,
+        "license": "MIT",
+        "name": "scaleLayer"
+      }
+    },
+    "scaleWidget": {
+      "fullPath": ".Map.scaleWidget",
+      "inputs": [
+        {
+          "description": "The reference Map",
+          "name": "Map",
+          "optional": true,
+          "type": "object"
+        },
+        {
+          "defaultValue": 3,
+          "description": "The length of the map scale",
+          "name": "size",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": "black",
+          "description": "The first color",
+          "name": "color1",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": "white",
+          "description": "The second color",
+          "name": "color2",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": 11,
+          "description": "The height of the map scale",
+          "name": "scale",
+          "optional": false,
+          "type": "integer"
+        },
+        {
+          "defaultValue": "bottom-right",
+          "description": "The widget position",
+          "name": "position",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "object"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Genrate a widget with the scale of the Map",
+        "license": "MIT",
+        "name": "scaleWidget"
+      }
+    },
+    "symbol": {
+      "fullPath": ".Map.symbol",
+      "inputs": [
+        {
+          "description": "Symbol type: arrow | compass",
+          "name": "symbol",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": "widget",
+          "description": "As a \"widget\" or \"image\"",
+          "name": "mode",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": 1,
+          "description": "Size factor",
+          "name": "scale",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "defaultValue": "black",
+          "description": "Color of the font",
+          "name": "colorFont",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": "black",
+          "description": "Color of the symbol",
+          "name": "colorSymbol1",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": "white",
+          "description": "Second color of the symbol",
+          "name": "colorSymbol2",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": 1,
+          "description": "Size if the widget (1.00= 100 pixels height)",
+          "name": "widgetScale",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "description": "Center of the symbole, ignored in widget mode",
+          "name": "point",
+          "optional": true,
+          "type": "ee.Geometry"
+        },
+        {
+          "description": "Return",
+          "name": "Return",
+          "optional": false,
+          "type": "ee.Image|object"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Generate symbol to put on a map, like compass and arrows",
+        "license": "MIT",
+        "name": "symbol"
+      }
+    }
+  },
+  "Python": {
+    "require": {
+      "fullPath": ".Python.require",
+      "inputs": [
+        {
+          "description": "This is the Earth Engine path to the file that contains the Python function.",
+          "name": "path",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "description": "Containing the names of packages that need to be installed beforeloading the file.",
+          "name": "pkgs",
+          "optional": true,
+          "type": "object"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "object"
+        }
+      ],
+      "reference": {
+        "description": "This function is designed to load and utilize Python functions within the JavaScript environment of the Earth Engine (EE) Code Editor.",
+        "license": "LGPL-3.0-or-later",
+        "name": "require"
+      }
+    },
+    "run": {
+      "fullPath": ".Python.run",
+      "inputs": [
+        {
+          "description": "The Python code you wish to run.",
+          "name": "code",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "description": " JS to Python mapped variables, enabling you to pass variables into the Python context. Essentially, it's a dictionary of {pythonVariableName: theValue} pairs.",
+          "name": "variableDictionary",
+          "optional": true,
+          "type": "object"
+        },
+        {
+          "description": "Containing the names of packages that need to be installed before executing the code.",
+          "name": "pkgs",
+          "optional": true,
+          "type": "object"
+        }
+      ],
+      "reference": {
+        "description": "This function enables the execution of Python code directly from the JavaScript environment within the Earth Engine (EE) Code Editor",
+        "license": "LGPL-3.0-or-later",
+        "name": "run"
+      }
+    }
+  },
+  "data": {
+    "deleteImageCollection": {
+      "fullPath": ".data.deleteImageCollection",
+      "inputs": [
+        {
+          "description": "The imageCollection to delete",
+          "name": "imageCollectionAssetID",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "defaultValue": false,
+          "description": "Keep the empty collection",
+          "name": "keepEmptyCollection",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "defaultValue": 10,
+          "description": "Maximum number of elements",
+          "name": "pageSize",
+          "optional": false,
+          "type": "integer"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Delete all ee.Image inside an ImageCollection and the ImageCollection.",
+        "license": "MIT",
+        "name": "deleteImageCollection"
+      }
+    }
+  },
+  "debug": {
+    "Terminal": {
+      "fullPath": ".debug.Terminal",
+      "inputs": [],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "This feature adds an interactive terminal, which is ideal for debugging code. To use it, simply add <code>eval(oeel.debug.Terminal);</code> to your script. Please note that the dynamic loading of requires is not supported.",
+        "license": "LGPL-3.0-or-later",
+        "name": "Terminal"
+      }
+    }
+  },
+  "plotly": {
+    "barChart": {
+      "fullPath": ".plotly.barChart",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "array of feature collections that we want properties extracted",
+          "name": "featCol",
+          "optional": false,
+          "type": "ee.FeatureCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "properties we want the bar chart",
+          "name": "properties",
+          "optional": false,
+          "type": "object"
+        },
+        {
+          "defaultValue": null,
+          "description": "legend names of the properties",
+          "name": "legendNames",
+          "optional": true,
+          "type": "object"
+        },
+        {
+          "defaultValue": null,
+          "description": "title of the bar chart",
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": "group",
+          "description": "group or stack",
+          "name": "barmode",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.Plotly"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit"
+        ],
+        "description": "Return a grouped/stacked bar chart of the properties with their legends and title",
+        "license": "LGPL-3.0-or-later",
+        "name": "barChart"
+      }
+    },
+    "directDraw": {
+      "fullPath": ".plotly.directDraw",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "The data to be ploted.",
+          "name": "data",
+          "optional": false,
+          "type": "object"
+        },
+        {
+          "defaultValue": {},
+          "description": "A plotly layout. Mroe info here: https://plotly.com/javascript/reference/layout/",
+          "name": "layout",
+          "optional": false,
+          "type": "object"
+        },
+        {
+          "defaultValue": true,
+          "description": "Set the background to transparent.",
+          "name": "transparent",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "defaultValue": "png",
+          "description": "Export type: png, svg, jpeg or webp",
+          "name": "exportFormat",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "description": "Export filename",
+          "name": "exportName",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": 4,
+          "description": "Export scale",
+          "name": "exportScale",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.PlotlyDisplay"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "This function allows to directly communicate with OEEex. I should normally not be directly used.",
+        "license": "LGPL-3.0-or-later",
+        "name": "directDraw"
+      }
+    },
+    "donutChart": {
+      "fullPath": ".plotly.donutChart",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "feature Collection we want the property extracted",
+          "name": "featCol",
+          "optional": false,
+          "type": "ee.FeatureCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "property we want the donut chart",
+          "name": "property",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "title of the donut chart",
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "description of the properties",
+          "name": "propertyDescription",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.Plotly"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit"
+        ],
+        "description": "Return a donut chart of the values, with labels and title",
+        "license": "LGPL-3.0-or-later",
+        "name": "donutChart"
+      }
+    },
+    "hist2D": {
+      "fullPath": ".plotly.hist2D",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "A 2D histogram dictionary generated with ee.Reducer.fixed2DHistogram",
+          "name": "histogram2D",
+          "optional": false,
+          "type": "ee.ComputedObject|ee.Dictionary"
+        },
+        {
+          "description": "The name for the legend",
+          "name": "legendName",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "defaultValue": false,
+          "description": "To transpose the XY axes ",
+          "name": "transpose",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.Plotly"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Generate 2D histogram plot from fixed2DHistogram.",
+        "license": "LGPL-3.0-or-later",
+        "name": "hist2D"
+      }
+    },
+    "histogram": {
+      "fullPath": ".plotly.histogram",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "feature collection to extract properties",
+          "name": "featCol",
+          "optional": false,
+          "type": "ee.FeatureCollection"
+        },
+        {
+          "defaultValue": null,
+          "description": "properties we want the histogram",
+          "name": "properties",
+          "optional": false,
+          "type": "object"
+        },
+        {
+          "defaultValue": null,
+          "description": "legend names of the properties",
+          "name": "legendNames",
+          "optional": true,
+          "type": "object"
+        },
+        {
+          "defaultValue": null,
+          "description": "title of the histogram",
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "defaultValue": true,
+          "description": "if you want a bargap or not",
+          "name": "bargap",
+          "optional": true,
+          "type": "bool"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.Plotly"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Agathe Archidoit"
+        ],
+        "description": "Return the overlaid histogram of the properties, with their legends and title",
+        "license": "LGPL-3.0-or-later",
+        "name": "histogram"
+      }
+    },
+    "plot": {
+      "fullPath": ".plotly.plot",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.Plotly"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Create a empty plot object to get Plotly plots",
+        "license": "LGPL-3.0-or-later",
+        "name": "plot"
+      }
+    },
+    "sankeyDiagram": {
+      "fullPath": ".plotly.sankeyDiagram",
+      "inputs": [
+        {
+          "description": "The input image collection",
+          "name": "imageCollection",
+          "optional": false,
+          "type": "ee.ImageCollection"
+        },
+        {
+          "description": "An object with the min and max, additionally step cna be defined as well {min:0 max:10}",
+          "name": "classRange",
+          "optional": false,
+          "type": "object"
+        },
+        {
+          "description": "Region to consider",
+          "name": "region",
+          "optional": false,
+          "type": "ee.Geometry|ee.GeometryCollection|ee.Feature"
+        },
+        {
+          "defaultValue": 1000,
+          "description": "Scale of the analysis",
+          "name": "scale",
+          "optional": false,
+          "type": "number|ee.Number"
+        },
+        {
+          "defaultValue": "system:time_start",
+          "description": "The X property. This property is expected to be unique",
+          "name": "xProperty",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "defaultValue": 0,
+          "description": "Band name for an ImageCollection",
+          "name": "band",
+          "optional": false,
+          "type": "number|string|ee.String|ee.Number"
+        },
+        {
+          "description": "A list of color",
+          "name": "colors",
+          "optional": true,
+          "type": "object[ee.List"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.Plotly"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Create a Sankey Diagrams.",
+        "license": "LGPL-3.0-or-later",
+        "name": "SankeyDiagrams"
+      }
+    },
+    "scatter": {
+      "fullPath": ".plotly.scatter",
+      "inputs": [
+        {
+          "defaultValue": null,
+          "description": "The feature collection that contains the data to plot.",
+          "name": "features",
+          "optional": false,
+          "type": "ee.Collection"
+        },
+        {
+          "description": "The data name for the legend.",
+          "name": "legendName",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "The X-axis property",
+          "name": "xProperty",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "The Y-axis property",
+          "name": "yProperty",
+          "optional": false,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "The color property",
+          "name": "cProperty",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "The size property",
+          "name": "sProperty",
+          "optional": true,
+          "type": "string|ee.String|number|ee.Number"
+        },
+        {
+          "description": "The text property",
+          "name": "tProperty",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "description": "The font property",
+          "name": "textFont",
+          "optional": true,
+          "type": "string|ee.String"
+        },
+        {
+          "defaultValue": null,
+          "description": "Return",
+          "name": "Return",
+          "optional": true,
+          "type": "oeel.Plotly"
+        }
+      ],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Generate a scatter plot from a feature collection",
+        "license": "LGPL-3.0-or-later",
+        "name": "scatter"
+      }
+    }
+  },
+  "timeSinceEpoch": 1782656755266,
+  "util": {
+    "addTimePrototype": {
+      "fullPath": ".util.addTimePrototype",
+      "inputs": [],
+      "reference": {
+        "contributors": [
+          "Mathieu Gravey"
+        ],
+        "description": "Provide a client (don't use getInfo()) date prototype for yyyymmdd and yyyymmdd_hhmm. To use as: new Date().yyyymmdd_hhmm() OR new Date().yyyymmdd()",
+        "license": "MIT",
+        "name": "addTimePrototype"
+      }
+    }
+  }
 }
